@@ -65,13 +65,15 @@
     }).join('');
   }).catch(function () {});
 
-  // Profili social: un solo posto da cambiare. Finché attivi è false i pulsanti portano alla fascia #social,
-  // che spiega che i profili sono in apertura (niente link a profili che non esistono ancora).
-  var SOCIAL = { instagram: 'https://www.instagram.com/trovakrampus/', tiktok: 'https://www.tiktok.com/@trovakrampus', attivi: false };
+  // Profili social: un solo posto da cambiare. Un profilo a null non esiste ancora: il suo pulsante porta
+  // alla fascia #social, che dice che è in apertura (niente link a profili che non esistono).
+  // Instagram attivo dal 09/12/2026; TikTok: mettere 'https://www.tiktok.com/@trovakrampus' quando c'è.
+  var SOCIAL = { instagram: 'https://www.instagram.com/trovakrampus/', tiktok: null };
   document.querySelectorAll('[data-social]').forEach(function (a) {
-    if (SOCIAL.attivi && SOCIAL[a.dataset.social]) { a.href = SOCIAL[a.dataset.social]; a.target = '_blank'; a.rel = 'noopener'; }
+    if (SOCIAL[a.dataset.social]) { a.href = SOCIAL[a.dataset.social]; a.target = '_blank'; a.rel = 'noopener'; }
   });
-  document.querySelectorAll('[data-social-attesa]').forEach(function (el) { el.hidden = SOCIAL.attivi; });
+  var tutti = Object.keys(SOCIAL).every(function (k) { return SOCIAL[k]; });
+  document.querySelectorAll('[data-social-attesa]').forEach(function (el) { el.hidden = tutti; });
 
   // «Avvisami»: prepara un'email (nessun dato salvato sul sito)
   var avv = document.getElementById('avvisami');
