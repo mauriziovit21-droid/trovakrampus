@@ -125,3 +125,13 @@
       '&body=' + encodeURIComponent(righe.join('\n'));
   });
 })();
+
+// Video YouTube a richiesta: niente contatto con YouTube finché non si clicca (vedi privacy, «I video»).
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest && ev.target.closest('.video-avvia'); if (!b) return;
+  var box = document.createElement('div'); box.className = 'video-frame';
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.youtube) + '?autoplay=1';
+  f.title = b.dataset.titolo || 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+  box.appendChild(f); b.replaceWith(box);
+});

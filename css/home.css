@@ -291,3 +291,16 @@ footer a { color: var(--cenere); }
 
 /* Logo «spillo nel buio» (09/12/2026): «Krampus» in rosso corsivo come nel titolo */
 .marchio span em { color: #E63946; font-style: italic; }
+
+/* Video sulle maschere (pagine Krampus o Perchten): si carica solo al clic, da youtube-nocookie */
+.video-maschere { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: center; margin-top: 64px; }
+.video-maschere h3 { margin: 0 0 12px; }
+.nota-video { font-size: 14px; color: var(--muted); }
+.video-avvia { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 20px; overflow: hidden; cursor: pointer; background: #000; }
+.video-avvia img { width: 100%; height: 100%; object-fit: cover; opacity: .62; transition: transform .4s ease, opacity .3s ease; }
+.video-avvia:hover img { transform: scale(1.03); opacity: .78; }
+.video-play { position: absolute; left: 22px; bottom: 22px; background: var(--fuoco); color: #fff; font-weight: 700; font-size: 17px; padding: 14px 26px; border-radius: 999px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.video-avvia:focus-visible { outline: 3px solid var(--brace); outline-offset: 4px; }
+.video-frame { aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 860px) { .video-maschere { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; } }
