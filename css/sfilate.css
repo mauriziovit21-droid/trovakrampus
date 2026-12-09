@@ -1,0 +1,119 @@
+/* Trova Krampus — componenti delle sfilate (schede, spille, pannello), usati da mappa.html e dalla home.
+   I colori arrivano dalle variabili della pagina (--notte, --legno, --bordo, --fuoco, --brace, --neve, --cenere). */
+.voce { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--bordo); cursor: pointer; }
+  .voce:hover, .voce.attiva { background: var(--notte-2); }
+  .voce.passata { opacity: .55; filter: grayscale(1); }
+  .giorno { display: grid; place-items: center; align-content: center; height: 56px; border-radius: 10px; background: var(--legno); text-align: center; }
+  .giorno b { font: 700 22px/1 var(--serif); color: var(--brace); }
+  .giorno small { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--cenere); }
+  .voce h3 { margin: 0 0 2px; font: 700 16px/1.25 var(--serif); }
+  .voce p { margin: 0; color: var(--cenere); font-size: 14px; }
+  .bollini { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .bollino { padding: 2px 8px; border-radius: 999px; background: var(--legno); color: var(--cenere); font-size: 12px; }
+  .bollino.fuoco { background: rgba(224,72,44,.18); color: #ff8a6e; }
+  .bollino.brace { background: rgba(242,162,74,.16); color: var(--brace); }
+  .vuoto { padding: 40px 20px; color: var(--cenere); text-align: center; }
+
+  /* Spille */
+  .spilla { display: flex; align-items: center; gap: 4px; width: max-content; padding: 3px 8px 3px 4px; border-radius: 999px; background: var(--fuoco); color: #fff; font: 600 12px/1 var(--sans); box-shadow: 0 2px 8px rgba(0,0,0,.5); border: 2px solid #fff3; transform: translate(-50%, -50%); }
+  .spilla::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #fff3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M22 44c-9-4-13-15-9-27 1 9 6 14 13 16z' fill='%23fff'/%3E%3Cpath d='M42 44c9-4 13-15 9-27-1 9-6 14-13 16z' fill='%23fff'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .spilla.passata { background: #4A4F59; color: #C9CDD4; }
+  .spilla.passata::before { opacity: .6; }
+  .spilla.attiva { background: var(--brace); color: var(--notte); }
+  .sfondo-scuro { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.5) sepia(.25); }
+  .marker-cluster { border-radius: 50%; background: rgba(224,72,44,.35); }
+  .marker-cluster div { width: 30px; height: 30px; margin: 5px; border-radius: 50%; background: var(--fuoco); color: #fff; text-align: center; font: 700 13px/30px var(--sans); }
+
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--notte-2); color: var(--neve); border: 1px solid var(--bordo); }
+  .leaflet-popup-content { margin: 14px 16px; font: 14px/1.45 var(--sans); }
+  .leaflet-popup-content h3 { margin: 0 0 4px; font: 700 17px/1.2 var(--serif); }
+  .leaflet-popup-content p { margin: 0 0 6px; color: var(--cenere); }
+  .leaflet-container a.leaflet-popup-close-button { color: var(--cenere); }
+  .leaflet-control-attribution { background: rgba(20,14,11,.8) !important; color: var(--cenere); }
+  .leaflet-control-attribution a { color: var(--brace); }
+
+/* verifica delle date */
+.bollino.ok { background: rgba(92,170,110,.18); color: #9fd8ac; border-color: rgba(92,170,110,.45); }
+.avviso { margin: 8px 0 0; font-size: 12px; color: #b9aa9a; }
+
+/* luogo cercato e sfilata più vicina */
+.trovato { margin: 0 12px 10px; padding: 14px 16px; border: 1px solid rgba(242,162,74,.45); border-radius: 14px; background: linear-gradient(160deg, #2a1d15, #1d1511); }
+.trovato p { margin: 0 0 8px; font-size: 14px; color: #e3d6c8; }
+.trovato p b { color: #f4ece2; }
+.trovato__eti { font-size: 12px !important; letter-spacing: .08em; text-transform: uppercase; color: #f2a24a !important; font-weight: 700; }
+.trovato__sfilata { display: grid; gap: 3px; width: 100%; padding: 12px 14px; border: 1px solid #3a2a20; border-radius: 12px; background: #140e0b; color: #f4ece2; text-align: left; font: inherit; cursor: pointer; transition: transform .2s cubic-bezier(.22,1,.36,1), border-color .2s ease-out; }
+.trovato__sfilata:hover { transform: translateY(-2px); border-color: rgba(242,162,74,.6); }
+.trovato__sfilata b { font-family: Georgia, serif; font-size: 16px; }
+.trovato__sfilata span { font-size: 13px; color: #b9aa9a; }
+.trovato__sfilata em { font-style: normal; font-size: 13px; font-weight: 700; color: #f2a24a; }
+.trovato__togli { margin-top: 8px; padding: 6px 0; border: 0; background: none; color: #b9aa9a; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.trovato__togli:hover { color: #f4ece2; }
+.leaflet-tooltip.etichetta-luogo { background: #f2a24a; color: #140e0b; border: 0; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.leaflet-tooltip.etichetta-luogo::before { border-top-color: #f2a24a; }
+
+/* condividi e calendario */
+.azioni-sfilata { display: flex; gap: 6px; margin-top: 10px; }
+.menu-sfilata { display: grid; gap: 6px; margin-top: 6px; }
+.menu-sfilata[hidden] { display: none; }
+.azione { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 12px; border: 1px solid #3a2a20; border-radius: 10px; background: #1d1511; color: #f4ece2 !important; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none !important; cursor: pointer; transition: transform .18s cubic-bezier(.22,1,.36,1), border-color .2s ease-out, background-color .2s ease-out; }
+.azioni-sfilata .azione { flex: 1; }
+.azione:hover { transform: translateY(-1px); border-color: rgba(242,162,74,.6); background: #2a1d15; }
+.azione:active { transform: scale(.97); }
+.azione[data-azione="condividi"]::before { content: "↗"; color: #f2a24a; }
+.azione[data-azione="calendario"]::before { content: "📅"; }
+
+/* stato della data, tipologia, bambini, intensità */
+.bollino.stima { background: rgba(217,119,6,.18); color: #f5b452; }
+.bollino.fonte { background: transparent; border: 1px solid var(--bordo); color: var(--cenere); }
+.bollino.tipo { background: rgba(244,236,226,.08); color: var(--neve); }
+.bollino.bimbi { background: rgba(96,165,250,.14); color: #9cc6ff; }
+.bollino.forte { background: rgba(230,57,70,.16); color: #ff8f98; }
+
+/* scheda nell'elenco: distanza e condivisione rapida */
+.voce { transition: background-color .15s ease-out; }
+.voce__azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.voce__azioni .km { margin-right: auto; color: var(--brace); font-weight: 700; font-size: 13px; }
+.mini { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 1px solid var(--bordo); border-radius: 999px; background: transparent; color: var(--neve) !important; font: 600 12px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: border-color .15s ease-out, transform .15s ease-out; }
+.mini:hover { border-color: var(--brace); }
+.mini:active { transform: scale(.96); }
+.voce__testo { min-width: 0; }
+.conteggio small { display: block; margin-top: 2px; font-size: 12px; color: var(--cenere); }
+.conteggio small b { color: var(--brace); }
+
+/* pannello con la scheda completa: a destra su computer, dal basso sul telefono */
+.dettaglio { position: fixed; z-index: 2000; top: 12px; right: 12px; bottom: 12px; width: min(440px, calc(100% - 24px)); overflow-y: auto; padding: 22px 22px 26px; border: 1px solid var(--bordo); border-radius: 18px; background: var(--notte-2); color: var(--neve); box-shadow: 0 24px 60px -12px rgba(0,0,0,.7); overscroll-behavior: contain; }
+.dettaglio[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .dettaglio:not([hidden]) { animation: entra-dettaglio .32s cubic-bezier(.22,1,.36,1); } }
+@keyframes entra-dettaglio { from { opacity: 0; transform: translateX(24px); } }
+.dettaglio h2 { margin: 0 44px 10px 0; font: 700 24px/1.15 var(--serif); }
+.dettaglio__chiudi { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 1px solid var(--bordo); border-radius: 50%; background: transparent; color: var(--neve); font-size: 22px; line-height: 1; cursor: pointer; }
+.dettaglio__chiudi:hover { border-color: var(--brace); }
+.dettaglio__dati { display: grid; gap: 8px; margin: 16px 0; }
+.dettaglio__dati div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; }
+.dettaglio__dati dt { color: var(--cenere); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+.dettaglio__dati dd { margin: 0; }
+.dettaglio__testo { margin: 0 0 14px; color: var(--cenere); }
+.dettaglio .azioni-sfilata { flex-wrap: wrap; }
+.dettaglio .azioni-sfilata .azione { flex: 1 1 auto; }
+.dettaglio__box { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--bordo); border-radius: 14px; }
+.dettaglio__box h3 { margin: 0 0 10px; font: 700 16px/1.2 var(--serif); }
+.dettaglio__box p { margin: 8px 0 0; font-size: 12px; color: var(--cenere); }
+.dettaglio__fonte { margin: 16px 0 0; }
+.video { position: relative; aspect-ratio: 9 / 16; max-height: 70vh; border-radius: 12px; overflow: hidden; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 640px) {
+  .dettaglio { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 86vh; border-radius: 18px 18px 0 0; }
+  @keyframes entra-dettaglio { from { opacity: 0; transform: translateY(40px); } }
+}
+.fine-stagione { margin: 12px; padding: 12px 14px; border: 1px solid rgba(217,119,6,.45); border-radius: 12px; color: var(--neve); font-size: 14px; }
+
+/* Foto in cima alla scheda della sfilata: d'archivio per tipo, oppure la locandina («foto» nei dati) */
+.dettaglio__foto { position: relative; margin: -22px -22px 18px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 17px 17px 0 0; background: #1A1D23; }
+.dettaglio__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.dettaglio__foto.vera { aspect-ratio: auto; max-height: 420px; background: #111; }
+.dettaglio__foto.vera img { height: auto; max-height: 420px; object-fit: contain; }
+.dettaglio__foto small { position: absolute; right: 8px; bottom: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; }
+.dettaglio__chiudi { z-index: 1; background: rgba(15,17,21,.6); color: #fff; border-color: rgba(255,255,255,.4); }
+.dettaglio__chiudi:hover { background: rgba(15,17,21,.8); }
+@media (max-width: 640px) { .dettaglio__foto { border-radius: 17px 17px 0 0; aspect-ratio: 2 / 1; } }
+.dettaglio__foto small a { color: #fff; text-decoration: none; } .dettaglio__foto small a:hover { text-decoration: underline; }

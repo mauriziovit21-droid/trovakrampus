@@ -1,0 +1,125 @@
+// Trova Krampus — home (IT, EN e DE): conto alla rovescia, braci, totali dai dati, conteggi per regione, social, avvisi e segnalazioni.
+(function () {
+  var LINGUA = ({ en: 'en', de: 'de' })[document.documentElement.lang] || 'it';
+  var EN = LINGUA === 'en', DE = LINGUA === 'de';
+  var MAPPA = { it: 'mappa.html', en: 'map.html', de: 'karte.html' }[LINGUA];
+  var DATI = document.body.dataset.dati || 'dati/sfilate.json';
+  var MESI = EN
+    ? ['January','February','March','April','May','June','July','August','September','October','November','December']
+    : DE ? ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+    : ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+
+  // Conto alla rovescia alla Krampusnacht (sera del 5 dicembre)
+  var notte = new Date(oggi.getFullYear(), 11, 5);
+  if (oggi > notte) notte = new Date(oggi.getFullYear() + 1, 11, 5);
+  var giorni = Math.round((notte - oggi) / 86400000);
+  var g = document.getElementById('giorni');
+  if (g) g.textContent = giorni === 0 ? (EN ? 'Tonight' : DE ? 'Heute' : 'Stasera') : giorni;
+  if (giorni === 0 && document.getElementById('conto-testo')) document.getElementById('conto-testo').textContent = EN ? 'is Krampusnacht.' : DE ? 'ist Krampusnacht.' : 'è Krampusnacht.';
+  var a = document.getElementById('anno'); if (a) a.textContent = oggi.getFullYear();
+
+  // Braci che salgono nell'apertura (decorazione, ferme con «riduci movimento»)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var box = document.querySelector('.braci');
+    for (var i = 0; box && i < 22; i++) {
+      var b = document.createElement('i');
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.animationDelay = (Math.random() * 9) + 's';
+      b.style.animationDuration = (7 + Math.random() * 6) + 's';
+      b.style.setProperty('--x', (Math.random() * 80 - 40) + 'px');
+      box.appendChild(b);
+    }
+  }
+
+  // Dati: totale, prossime 4 sfilate, conteggio per regione
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  fetch(DATI).then(function (r) { return r.json(); }).then(function (lista) {
+    document.querySelectorAll('[data-totale]').forEach(function (el) { el.textContent = lista.length; });
+
+    var conti = {};
+    lista.forEach(function (e) { conti[e.regione] = (conti[e.regione] || 0) + 1; });
+    document.querySelectorAll('[data-regione]').forEach(function (el) {
+      var n = conti[el.dataset.regione] || 0;
+      el.textContent = n + (EN ? (n === 1 ? ' parade' : ' parades') : DE ? (n === 1 ? ' Lauf' : ' Läufe') : (n === 1 ? ' sfilata' : ' sfilate'));
+    });
+
+    var ul = document.getElementById('elenco-prossime');
+    if (!ul) return;
+    var prossime = lista.filter(function (e) { return e.data && new Date(e.data + 'T00:00') >= oggi; })
+      .sort(function (x, y) { return x.data < y.data ? -1 : x.data > y.data ? 1 : 0; })
+      .slice(0, 4);
+    if (!prossime.length) { ul.outerHTML = '<p class="vuoto">' + esc(ul.dataset.vuoto) + '</p>'; return; }
+    ul.innerHTML = prossime.map(function (e) {
+      var d = new Date(e.data + 'T00:00');
+      var nome = (LINGUA !== 'it' && e['nome_' + LINGUA]) || e.nome;
+      var paese = (LINGUA !== 'it' && e['paese_' + LINGUA]) || e.paese;
+      var dove = paese + (e.provincia && e.provincia.length <= 3 ? ' (' + e.provincia + ')' : '');
+      var stato = (DE ? { austria: 'Österreich', slovenia: 'Slowenien' } : { austria: 'Austria', slovenia: 'Slovenia' })[e.regione];
+      if (stato) dove = paese + ', ' + stato;
+      var ora = e.ora ? (EN ? ' · ' : DE ? ' · ' : ' · ore ') + e.ora + (DE ? ' Uhr' : '') : '';
+      return '<li><a class="sfilata" href="' + MAPPA + '?evento=' + encodeURIComponent(e.id) + '">' +
+        '<div class="sfilata__data"><b>' + d.getDate() + '</b><span>' + MESI[d.getMonth()] + '</span></div>' +
+        '<div><h3>' + esc(nome) + '</h3><p>' + esc(dove) + esc(ora) + '</p></div>' +
+        '<span class="sfilata__vai">' + (EN ? 'See on the map' : DE ? 'Auf der Karte ansehen' : 'Vedi sulla mappa') + '</span></a></li>';
+    }).join('');
+  }).catch(function () {});
+
+  // Profili social: un solo posto da cambiare. Finché attivi è false i pulsanti portano alla fascia #social,
+  // che spiega che i profili sono in apertura (niente link a profili che non esistono ancora).
+  var SOCIAL = { instagram: 'https://www.instagram.com/trovakrampus/', tiktok: 'https://www.tiktok.com/@trovakrampus', attivi: false };
+  document.querySelectorAll('[data-social]').forEach(function (a) {
+    if (SOCIAL.attivi && SOCIAL[a.dataset.social]) { a.href = SOCIAL[a.dataset.social]; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  document.querySelectorAll('[data-social-attesa]').forEach(function (el) { el.hidden = SOCIAL.attivi; });
+
+  // «Avvisami»: prepara un'email (nessun dato salvato sul sito)
+  var avv = document.getElementById('avvisami');
+  if (avv) avv.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var z = avv.zona.value.trim(); if (!z) { avv.zona.focus(); return; }
+    var oggetto = EN ? 'Let me know about new dates near ' : DE ? 'Neue Termine in meiner Nähe: ' : 'Avvisami delle nuove date vicino a ';
+    var corpo = EN ? 'Please send me one email when you publish new parade dates near: ' : DE ? 'Bitte schickt mir eine E-Mail, wenn ihr neue Termine in der Nähe von hier veröffentlicht: ' : 'Mandatemi una email quando pubblicate nuove date vicino a: ';
+    location.href = 'mailto:info@trovakrampus.it?subject=' + encodeURIComponent(oggetto + z) + '&body=' + encodeURIComponent(corpo + z);
+  });
+
+  // Finestra «Segnala una sfilata»: si apre dal pulsante e dai link #segnala delle altre pagine
+  var fin = document.getElementById('finestra-segnala');
+  function apriSegnala() { if (fin && !fin.open) { fin.showModal(); var p = fin.querySelector('input'); if (p) p.focus(); } }
+  if (fin) {
+    var bs = document.getElementById('apri-segnala'); if (bs) bs.addEventListener('click', apriSegnala);
+    // si chiude con la ×, con Esc o cliccando fuori dal riquadro (non nel suo bordo interno)
+    fin.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-chiudi]')) { fin.close(); return; }
+      if (ev.target !== fin) return;
+      var r = fin.getBoundingClientRect();
+      if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) fin.close();
+    });
+    document.querySelectorAll('a[href="#segnala"], a[href="#report"], a[href="#melden"]').forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); apriSegnala(); });
+    });
+    if (/^#(segnala|report|melden)$/.test(location.hash)) setTimeout(apriSegnala, 400);
+  }
+
+  // Segnalazione: prepara un'email con i dati (nessun dato salvato sul sito)
+  var modulo = document.getElementById('modulo');
+  if (modulo) modulo.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!f.paese.value.trim()) { f.paese.focus(); return; }
+    var L = EN
+      ? ['Town', 'Date', 'Time', 'Organiser', 'Link', 'Programme and notes', 'Krampus parade report — ']
+      : DE ? ['Ort', 'Datum', 'Uhrzeit', 'Veranstalter', 'Link', 'Programm und Hinweise', 'Krampuslauf melden — ']
+      : ['Paese', 'Data', 'Orario', 'Organizzatore', 'Link', 'Programma e note', 'Segnalazione sfilata Krampus — '];
+    var righe = [
+      L[0] + ': ' + f.paese.value + (f.provincia.value ? ' (' + f.provincia.value.toUpperCase() + ')' : ''),
+      L[1] + ': ' + (f.data.value || '—'),
+      L[2] + ': ' + (f.ora.value || '—'),
+      L[3] + ': ' + (f.organizzatore.value || '—'),
+      L[4] + ': ' + (f.link.value || '—'),
+      '', L[5] + ':', f.note.value || '—'
+    ];
+    location.href = 'mailto:info@trovakrampus.it?subject=' + encodeURIComponent(L[6] + f.paese.value) +
+      '&body=' + encodeURIComponent(righe.join('\n'));
+  });
+})();

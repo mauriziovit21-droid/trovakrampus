@@ -1,0 +1,62 @@
+  :root {
+    --notte: #140e0b; --notte-2: #1d1511; --legno: #2a1e17; --bordo: #3a2a20;
+    --fuoco: #e0482c; --brace: #f2a24a; --neve: #f4ece2; --cenere: #b9aa9a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --alto: 118px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--notte); color: var(--neve); font: 15px/1.45 var(--sans); overflow: hidden; }
+  a { color: var(--brace); }
+  button, input, select { font: inherit; color: inherit; }
+
+  /* Barra in alto */
+  .barra { position: relative; z-index: 1100; height: var(--alto); padding: 10px 16px; border-bottom: 1px solid var(--bordo); background: var(--notte); }
+  .riga1 { display: flex; align-items: center; gap: 12px; }
+  .marchio { display: inline-flex; align-items: center; gap: 8px; color: var(--neve); text-decoration: none; white-space: nowrap; }
+  .marchio svg { width: 30px; height: 30px; }
+  .marchio span { font: 700 18px/1 var(--serif); }
+  .cerca { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 12px; height: 42px; border: 1px solid var(--bordo); border-radius: 999px; background: var(--notte-2); }
+  .cerca:focus-within { border-color: var(--brace); }
+  .cerca input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; }
+  .cerca svg { width: 18px; height: 18px; flex: none; color: var(--cenere); }
+  select { height: 42px; padding: 0 12px; border: 1px solid var(--bordo); border-radius: 999px; background: var(--notte-2); color-scheme: dark; }
+  .tondo { display: inline-grid; place-items: center; width: 42px; height: 42px; flex: none; border: 1px solid var(--bordo); border-radius: 50%; background: var(--notte-2); cursor: pointer; }
+  .tondo:hover { border-color: var(--brace); }
+  .tondo svg { width: 18px; height: 18px; }
+  .lingua { color: var(--neve); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .riga2 { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+  .riga2::-webkit-scrollbar { display: none; }
+  .chip { flex: none; height: 34px; padding: 0 14px; border: 1px solid var(--bordo); border-radius: 999px; background: transparent; cursor: pointer; white-space: nowrap; transition: background-color .15s ease-out, border-color .15s ease-out; }
+  .chip:hover { border-color: var(--cenere); }
+  .chip[aria-pressed="true"] { background: var(--fuoco); border-color: var(--fuoco); color: #fff; }
+  .chip:active { transform: scale(.97); }
+
+  /* Corpo: elenco + mappa */
+  .corpo { display: grid; grid-template-columns: 400px 1fr; height: calc(100% - var(--alto)); }
+  .elenco { overflow-y: auto; border-right: 1px solid var(--bordo); }
+  .conteggio { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; background: var(--notte); border-bottom: 1px solid var(--bordo); color: var(--cenere); font-size: 14px; }
+  .conteggio b { color: var(--neve); }
+  .conteggio label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .conteggio input { accent-color: var(--fuoco); }
+  #mappa { height: 100%; background: #0e0a08; }
+
+  .interruttore { display: none; }
+
+  @media (max-width: 820px) {
+    :root { --alto: 112px; }
+    .marchio span { display: none; }
+    select { width: 44px; padding: 0; text-indent: -999px; background: var(--notte-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9aa9a' stroke-width='2'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .corpo { grid-template-columns: 1fr; }
+    .elenco { display: none; border: 0; }
+    body.vista-elenco .elenco { display: block; }
+    body.vista-elenco #mappa { display: none; }
+    .riga1 { gap: 8px; }
+    .barra { padding: 10px 12px; }
+    .tondo.lingua { width: 34px; font-size: 12px; }
+    .interruttore { display: inline-flex; position: fixed; left: 50%; bottom: 22px; z-index: 1001; transform: translateX(-50%); align-items: center; gap: 8px; height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--neve); color: var(--notte); font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.5); cursor: pointer; }
+  }
+
+/* Logo «spillo nel buio» (09/12/2026) */
+.marchio span em { color: #E63946; font-style: italic; }

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trova Krampus — Sfilate di Krampus, Perchten e Parklji vicino a te</title>
+<meta name="description" content="Mappa e calendario delle sfilate di Krampus, Kramperl, Perchten e Parklji (parkeljni) in Italia, Austria e Slovenia: cerca il tuo paese, scegli il raggio in km e trova la sfilata più vicina, con date, orari e consigli per i bambini.">
+<link rel="canonical" href="https://trovakrampus.it/">
+<link rel="alternate" hreflang="it" href="https://trovakrampus.it/">
+<link rel="alternate" hreflang="en" href="https://trovakrampus.it/en/">
+<link rel="alternate" hreflang="de" href="https://trovakrampus.it/de/">
+<link rel="alternate" hreflang="x-default" href="https://trovakrampus.it/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F1115">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Trova Krampus">
+<meta property="og:title" content="Trova Krampus — Le sfilate dei Krampus vicino a te">
+<meta property="og:description" content="Mappa, distanze e calendario delle sfilate di Krampus, Perchten e Parklji in Italia, Austria e Slovenia.">
+<meta property="og:url" content="https://trovakrampus.it/">
+<meta property="og:image" content="https://trovakrampus.it/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Trova Krampus","url":"https://trovakrampus.it/","inLanguage":"it-IT","description":"Mappa e calendario delle sfilate dei Krampus, dei Perchten e dei Parklji."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Si paga per vedere una sfilata di Krampus?","acceptedAnswer":{"@type":"Answer","text":"Quasi sempre no. Alcune grandi sfilate hanno il biglietto, per esempio Dobbiaco e Podkoren: il prezzo è nella scheda della sfilata."}},
+{"@type":"Question","name":"Quando conviene arrivare?","acceptedAnswer":{"@type":"Answer","text":"Almeno mezz'ora prima, per trovare parcheggio e un posto comodo. Le sfilate grandi chiudono le strade del centro."}},
+{"@type":"Question","name":"E se piove o nevica?","acceptedAnswer":{"@type":"Answer","text":"Di solito si sfila lo stesso. In caso di maltempo forte controllate la pagina dell'organizzatore, che trovate nella scheda."}},
+{"@type":"Question","name":"I Krampus fanno male?","acceptedAnswer":{"@type":"Answer","text":"Chi sta in prima fila può prendere qualche colpo di verga sulle gambe. Dietro le transenne, senza provocare e senza toccare le corna, il rischio è minimo."}},
+{"@type":"Question","name":"Che cosa vogliono dire «Confermata», «Data stimata» e «Data dalla fonte»?","acceptedAnswer":{"@type":"Answer","text":"Confermata: abbiamo ricontrollato data e orario sulla fonte. Data stimata: la data è quella dell'anno prima oppure la fonte è debole. Data dalla fonte: la data è quella pubblicata dall'organizzatore o dal sito turistico, letta alla fonte quando l'abbiamo inserita ma non ancora ricontrollata a ridosso della sfilata."}},
+{"@type":"Question","name":"Come calcolate la distanza in km?","acceptedAnswer":{"@type":"Answer","text":"In linea d'aria, dal paese che cerchi (o dalla tua posizione) al centro del paese della sfilata, arrotondata. In auto la strada è più lunga, soprattutto in montagna."}}
+]}
+</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="js/moments/moments.js"><link rel="modulepreload" href="js/moments/lib.js">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/sfilate.css">
+<link rel="stylesheet" href="css/home-nuova.css">
+  <link rel="stylesheet" href="css/home-chiara.css">
+<link rel="stylesheet" href="css/suggerimenti.css">
+</head>
+<body class="home-nuova home-chiara">
+<a class="salta" href="#principale">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="marchio" href="./" aria-label="Trova Krampus, pagina iniziale">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="tk-luce" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F97316" stop-opacity=".6"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/></radialGradient></defs><path d="M21 17C14 13 10.5 8 9.5 1.5 16 5.5 21 9 26 13z" fill="#E63946"/><path d="M43 17c7-4 10.5-9 11.5-15.5C48 5.5 43 9 38 13z" fill="#E63946"/><path d="M32 61S13.5 41.5 13.5 28.5a18.5 18.5 0 0 1 37 0C50.5 41.5 32 61 32 61z" fill="#14161B" stroke="#E63946" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="24.5" cy="28" rx="8" ry="5.5" fill="url(#tk-luce)"/><ellipse cx="39.5" cy="28" rx="8" ry="5.5" fill="url(#tk-luce)"/><path d="M19 24.5 29.5 28.5 27.6 31.8 19.5 28.2z" fill="#FFB347"/><path d="M45 24.5 34.5 28.5l1.9 3.3 8.1-3.6z" fill="#FFB347"/><path d="M28.8 38.5c-.2 6.5 1.3 12.3 3.2 18.3 1.9-6 3.4-11.8 3.2-18.3-2.1 1-4.3 1-6.4 0z" fill="#E63946"/></svg>
+      <span>Trova <em>Krampus</em></span>
+    </a>
+    <nav class="menu" aria-label="Menu principale">
+      <a href="mappa.html">Mappa a schermo intero</a>
+      <a href="guida-famiglie.html">Con i bambini</a>
+      <a href="#confronto">Krampus o Perchten?</a>
+      <a href="#segnala">Segnala</a>
+      <span class="menu__social">
+        <a class="social" data-social="instagram" href="#social" aria-label="Trova Krampus su Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+        <a class="social" data-social="tiktok" href="#social" aria-label="Trova Krampus su TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.5 3 2.5 5 5.5 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </span>
+      <a class="lingua" href="en/" hreflang="en" lang="en" title="English">EN</a> <a class="lingua" href="de/" hreflang="de" lang="de" title="Deutsch">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main id="principale">
+  <!-- 1. Cerca e trova: intestazione compatta, barra di ricerca, mappa + elenco -->
+  <section class="esplora" id="esplora" aria-labelledby="titolo">
+    <div class="braci" aria-hidden="true"></div>
+    <div class="contenitore">
+      <div class="intro">
+        <h1 id="titolo" data-entra style="--i:0">Sfilate di <em>Krampus</em>, Perchten e Parklji vicino a te</h1>
+        <p class="sottotitolo" data-entra style="--i:1"><b data-totale>265</b> sfilate di Krampus e Kramperl, Perchten e Parklji tra Italia, Austria e Slovenia, con date, orari e distanza da casa tua. <span class="conto" id="prossima"></span></p>
+      </div>
+
+      <form class="barra-cerca" role="search" data-entra style="--i:2" onsubmit="return false">
+        <label class="cerca-campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="nascosto">La tua città o il tuo paese</span>
+          <input id="testo" type="search" data-suggerimenti data-luoghi="dati/luoghi/" placeholder="La tua città o il paese delle vacanze…" autocomplete="off">
+        </label>
+        <button class="bottone bottone--posizione" id="vicino" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
+          Usa la mia posizione
+        </button>
+        <label class="raggio">
+          <span>Raggio</span>
+          <select id="raggio" aria-label="Raggio in km">
+            <option value="">Tutti</option>
+            <option value="30">30 km</option>
+            <option value="50">50 km</option>
+            <option value="100">100 km</option>
+            <option value="200">200 km</option>
+          </select>
+        </label>
+        <label class="raggio quando-campo">
+          <span>Quando</span>
+          <select id="quando" aria-label="Quando">
+            <option value="prossime" selected>In programma</option>
+            <option value="">Tutte le date (anche passate)</option>
+            <option value="weekend">Questo weekend</option>
+            <option value="7gg">Prossimi 7 giorni</option>
+            <option value="30gg">Prossimi 30 giorni</option>
+            <option value="5-6">Krampusnacht 5-6 dic</option>
+            <option value="dicembre">Dicembre</option>
+            <option value="gennaio">Gennaio · Perchten</option>
+            <option value="giorno">Un giorno preciso…</option>
+          </select>
+          <input id="giorno" type="date" aria-label="Scegli il giorno" hidden>
+        </label>
+      </form>
+
+      <div class="filtri-riga" data-entra style="--i:3">
+      <button class="filtri-bottone" id="filtri-bottone" type="button" aria-expanded="false" aria-controls="filtri-tipi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtri <span class="filtri-scelto" id="filtri-scelto"></span></button>
+      <div class="filtri" id="filtri-tipi" role="group" aria-label="Tipo di sfilata" hidden>
+        <button class="chip" type="button" data-tipo="" aria-pressed="true">Tutte</button>
+        <button class="chip" type="button" data-tipo="krampus" aria-pressed="false">Krampus / Kramperl</button>
+        <button class="chip" type="button" data-tipo="perchten" aria-pressed="false">Perchten</button>
+        <button class="chip" type="button" data-tipo="parklji" aria-pressed="false">Parklji · Slovenia</button>
+        <button class="chip" type="button" data-tipo="famiglie" aria-pressed="false">Adatte ai bambini</button>
+        <button class="chip" type="button" data-tipo="forte" aria-pressed="false">Grandi e intense</button>
+      </div>
+      </div>
+
+      <div class="split" data-entra style="--i:4">
+        <div class="split__mappa">
+          <div id="mappa" role="region" aria-label="Mappa delle sfilate" tabindex="0"></div>
+          <p class="split__suggerimento" aria-hidden="true">Tocca o clicca la mappa per muoverla e zoomare</p>
+        </div>
+        <aside class="elenco" id="elenco" aria-label="Elenco delle sfilate">
+          <div class="conteggio">
+            <span id="conteggio">Carico le sfilate…</span>
+            <span class="ordine" role="group" aria-label="Ordina">
+              <button type="button" data-ordine="vicine" aria-pressed="true">Più vicine</button>
+              <button type="button" data-ordine="data" aria-pressed="false">Più imminenti</button>
+            </span>
+          </div>
+          <div id="trovato" class="trovato" aria-live="polite" hidden></div>
+          <div id="voci"></div>
+        </aside>
+      </div>
+      <button class="interruttore" id="interruttore" type="button">🗺 Mappa</button>
+      <p class="nota-dati">Le date arrivano dai comuni, dalle Pro Loco e dai gruppi: prima di partire controlla sempre il sito dell'organizzatore. «Confermata» vuol dire che l'abbiamo ricontrollata a ridosso della sfilata.</p>
+    </div>
+  </section>
+
+  <!-- 2. Cultura e tradizioni: fondo chiaro per leggere con calma -->
+  <div class="chiaro">
+    <section id="confronto" aria-labelledby="confronto-t">
+      <div class="contenitore">
+        <div class="testa">
+          <div>
+            <p class="occhiello">Tre tradizioni, un arco alpino</p>
+            <h2 id="confronto-t">Krampus, Perchten e Parklji: le differenze</h2>
+          </div>
+          <p>Si somigliano tanto che spesso sfilano insieme, ma hanno date, zone e significati diversi. <a class="link" href="krampus-o-perchten.html">La guida con le foto →</a></p>
+        </div>
+        <div class="confronto">
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="img/scheda/maschera.jpg" width="880" height="586" loading="lazy" alt="Krampus con maschera chiara, corna e zanne durante una sfilata notturna"></figure>
+            <h3>Krampus</h3>
+            <p class="figura-card__nomi">Kramperl, Bartl, Tuifl</p>
+            <dl>
+              <div><dt>Quando</dt><dd>Fine novembre – 6 dicembre, soprattutto la sera del 5</dd></div>
+              <div><dt>Dove</dt><dd>Alto Adige, Tirolo, Carinzia, Stiria, Tarvisiano</dd></div>
+              <div><dt>Con chi</dt><dd>Sempre con San Nicolò</dd></div>
+              <div><dt>Significato</dt><dd>Il diavolo al servizio del santo: spaventa e «punisce» i bambini cattivi</dd></div>
+            </dl>
+          </article>
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="img/scheda/perchten-brutti.jpg" width="880" height="1173" loading="lazy" alt="Maschera di Schiachperchten intagliata nel legno, con corna e pelliccia"></figure>
+            <h3>Perchten</h3>
+            <p class="figura-card__nomi">Schiachperchten e Schönperchten</p>
+            <dl>
+              <div><dt>Quando</dt><dd>Da Natale all'Epifania, nelle «notti ruvide»; alcune corse già a dicembre</dd></div>
+              <div><dt>Dove</dt><dd>Salisburghese (Pongau, Gastein), Tirolo, Baviera; in Friuli alcuni gruppi</dd></div>
+              <div><dt>Con chi</dt><dd>Da soli, in gruppo: nessun santo</dd></div>
+              <div><dt>Significato</dt><dd>Scacciare l'inverno e gli spiriti cattivi, portare fortuna all'anno nuovo</dd></div>
+            </dl>
+          </article>
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="img/scheda/cap4-sfilata.jpg" width="880" height="586" loading="lazy" alt="Sfilata di parklji in pelliccia e maschere con le corna per le strade in Slovenia"></figure>
+            <h3>Parklji</h3>
+            <p class="figura-card__nomi">al singolare parkelj; in alcuni paesi «parkeljni»</p>
+            <dl>
+              <div><dt>Quando</dt><dd>Miklavž arriva la vigilia di San Nicolò, il 5 dicembre; le sfilate dei parklji vanno da novembre a metà dicembre</dd></div>
+              <div><dt>Dove</dt><dd>Slovenia, da Podkoren vicino a Kranjska Gora fino a Goričane vicino a Lubiana</dd></div>
+              <div><dt>Con chi</dt><dd>Con Miklavž, il San Nicola sloveno, e i suoi angeli</dd></div>
+              <div><dt>Significato</dt><dd>Diavoli con pelli di pecora e catene; in casa si mangiano pani a forma di parkelj, la vittoria del bene sul diavolo</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="storia" data-moment="photo-chapters" aria-labelledby="storia-t">
+      <div class="wrap mo-ph">
+        <div class="mo-ph__head"><h2 id="storia-t">Quattro secoli di Krampus</h2><p>Dai giochi di San Nicolò del Cinquecento alle sfilate con centinaia di maschere: com'è nato il diavolo delle Alpi.</p></div>
+        <ol class="mo-ph__list">
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="img/cap1-incisione.jpg" alt="Antica illustrazione di San Nicolò accompagnato dal Krampus" width="1200" height="1066" loading="lazy"></figure>
+            <h3><small>Fine Cinquecento</small>Il diavolo dei giochi di San Nicolò</h3>
+            <p>Il Krampus compare nei documenti come diavolo delle recite di San Nicolò, che giravano per i paesi di Tirolo, Baviera e Stiria. Il nome viene forse da <em>Krampen</em>, «artiglio».</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="img/cap2-dipinto.jpg" alt="Dipinto di San Nicolò e del Krampus davanti ai bambini" width="1400" height="1132" loading="lazy"></figure>
+            <h3><small>1890–1914</small>«Saluti dal Krampus»</h3>
+            <p>Tra Otto e Novecento ci si spedivano cartoline con il Krampus, i pittori lo ritraevano e nelle pasticcerie austriache si vendevano Krampus fatti con le prugne secche.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="img/cap3-nicolo.jpg" alt="San Nicolò e un Krampus a un mercatino dell'Avvento" width="1400" height="933" loading="lazy"></figure>
+            <h3><small>Ogni 5 dicembre</small>San Nicolò e i suoi Krampus</h3>
+            <p>La sera prima di San Nicolò il santo premia i bambini buoni e i Krampus, con campanacci e verghe, spaventano i cattivi. In Alto Adige lo chiamano Tuifl, il diavolo.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="img/famiglia-pubblico.jpg" alt="Un Krampus con maschera chiara e pelliccia passa tra il pubblico sotto le luci di Natale" width="1400" height="974" loading="lazy"></figure>
+            <h3><small>Dagli anni Settanta</small>Le grandi sfilate</h3>
+            <p>Quasi sparito a metà Novecento, il Krampus è rinato con i gruppi di paese. A Dobbiaco, dove la sfilata è nata nel 1996 con una sessantina di Krampus, nel 2026 ne erano attesi 800-900 da 50 gruppi. Le maschere si intagliano ancora a mano.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="frase schermo" data-moment="word-highlight" aria-label="Perché Trova Krampus">
+      <div class="wrap">
+        <p class="mo-wh__text">Le date sono sparse tra siti dei comuni, Pro Loco e pagine dei gruppi. Noi le mettiamo tutte <strong>su una mappa sola</strong>, controllate una per una.</p>
+      </div>
+    </section>
+
+    <section id="curiosita" class="banda-scura" aria-labelledby="curiosita-t">
+      <div class="contenitore sapevi">
+        <div>
+          <p class="occhiello">Curiosità</p>
+          <h2 id="curiosita-t">Lo sapevi?</h2>
+          <ol>
+            <li><b>Una maschera fatta a mano</b> richiede circa 30 ore di lavoro, costa da 500 € in su e può pesare fino a 13 kg.</li>
+            <li><b>Krampus e Perchten non sono la stessa cosa:</b> i Perchten sfilano più tardi, fino all'Epifania, e scacciano l'inverno. <a class="link" href="krampus-o-perchten.html">Le differenze, con le foto →</a></li>
+            <li><b>Gli «zoo dei Krampus»:</b> di giorno i bambini possono accarezzarli e guardare sotto la maschera.</li>
+            <li><b>Si dice che negli anni Trenta</b> il governo austriaco di Dollfuss abbia vietato i Krampus: le fonti però non sono d'accordo, e un divieto ufficiale non è documentato. <a class="link" href="vero-o-leggenda.html">Vero o leggenda? →</a></li>
+            <li><b>Con i bambini piccoli</b> conviene stare dietro le transenne: i Krampus toccano con le verghe chi è in prima fila. <a class="link" href="guida-famiglie.html">La guida per le famiglie →</a></li>
+          </ol>
+        </div>
+        <figure class="cornice"><img src="img/perchten-maschere.jpg" width="1400" height="933" loading="lazy" alt="Una parete di maschere di Krampus e Perchten intagliate nel legno, con corna vere"></figure>
+      </div>
+    </section>
+
+    <section id="consigli" aria-labelledby="consigli-t">
+      <div class="contenitore">
+        <div class="testa">
+          <div>
+            <p class="occhiello">Prima di partire</p>
+            <h2 id="consigli-t">Sei consigli per la prima sfilata</h2>
+          </div>
+          <p>Un po' di paura fa parte del gioco, troppa rovina la serata. <a class="link" href="guida-famiglie.html">La guida completa per le famiglie →</a></p>
+        </div>
+        <ol class="consigli">
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Arriva mezz'ora prima.</b> Trovi parcheggio e un posto comodo: le sfilate grandi chiudono le strade del centro.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2"/><path d="M14 21v-1a3 3 0 0 1 6 0v1"/></svg></span><b>Con i piccoli, non in prima fila.</b> I Krampus toccano con le verghe chi è vicino alle transenne, di solito sulle gambe.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/></svg></span><b>Non afferrare mai le corna.</b> Chi porta la maschera vede poco e uno strattone può fargli male al collo.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg></span><b>Vestiti a strati e scarpe che tengono.</b> Si sta in piedi a lungo, la sera, in montagna e a dicembre.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="15" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M8 18c0-3.3 2-6 4.5-6s4.5 2.7 4.5 6c0 1.8-2 2.5-4.5 2.5S8 19.8 8 18z"/></svg></span><b>Il cane resta a casa.</b> Campanacci, fiaccole e folla lo spaventano.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 14h3"/></svg></span><b>Il documento dei bambini</b> se vai in Austria o in Slovenia, e il biglietto se la sfilata lo chiede.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-t">
+      <div class="contenitore faq">
+        <div>
+          <p class="occhiello">Domande</p>
+          <h2 id="faq-t">Le domande più frequenti</h2>
+        </div>
+        <div class="faq__lista">
+          <details><summary>Si paga per vedere una sfilata?</summary><p>Quasi sempre no. Alcune grandi sfilate hanno il biglietto, per esempio Dobbiaco e Podkoren: il prezzo è nella scheda della sfilata.</p></details>
+          <details><summary>Quando conviene arrivare?</summary><p>Almeno mezz'ora prima, per trovare parcheggio e un posto comodo. Le sfilate grandi chiudono le strade del centro.</p></details>
+          <details><summary>E se piove o nevica?</summary><p>Di solito si sfila lo stesso. In caso di maltempo forte controlla la pagina dell'organizzatore, che trovi nella scheda.</p></details>
+          <details><summary>I Krampus fanno male?</summary><p>Chi sta in prima fila può prendere qualche colpo di verga sulle gambe. Dietro le transenne, senza provocare e senza toccare le corna, il rischio è minimo.</p></details>
+          <details><summary>E se il bambino si spaventa?</summary><p>Prendilo in braccio, fai qualche passo indietro e parlagli con calma. Niente prese in giro e nessuna fretta: si può riprovare l'anno prossimo.</p></details>
+          <details><summary>Che cosa vogliono dire «Confermata», «Data stimata» e «Data dalla fonte»?</summary><p><b>Confermata</b>: abbiamo ricontrollato data e orario sulla fonte. <b>Data stimata</b>: la data è quella dell'anno prima oppure la fonte è debole. <b>Data dalla fonte</b>: è la data pubblicata dall'organizzatore o dal sito turistico, letta alla fonte quando l'abbiamo inserita ma non ancora ricontrollata a ridosso della sfilata.</p></details>
+          <details><summary>Come calcolate la distanza in km?</summary><p>In linea d'aria, dal paese che cerchi (o dalla tua posizione) al centro del paese della sfilata, arrotondata. In auto la strada è più lunga, soprattutto in montagna.</p></details>
+          <details><summary>Quali sfilate sono «adatte ai bambini»?</summary><p>Quelle che le fonti descrivono come pensate per i piccoli e quelle con San Nicolò, che di solito sono più tranquille. «Grandi e intense» sono le sfilate serali con centinaia di figure o con il fuoco: meglio dai 9 anni in su.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="dove" aria-labelledby="dove-t">
+      <div class="contenitore dove">
+        <div>
+          <p class="occhiello">Dove</p>
+          <h2 id="dove-t">Le sfilate regione per regione</h2>
+          <p class="testo-dove">Partiamo dove i Krampus sfilano di più, dal Veneto all'Alto Adige, con l'Austria e la Slovenia a un'ora di macchina.</p>
+          <ul class="regioni-lista" id="regioni">
+            <li><a href="krampus-veneto.html">Veneto <small data-regione="veneto"></small></a></li>
+            <li><a href="krampus-friuli-venezia-giulia.html">Friuli Venezia Giulia <small data-regione="friuli-venezia-giulia"></small></a></li>
+            <li><a href="krampus-trentino.html">Trentino <small data-regione="trentino"></small></a></li>
+            <li><a href="krampus-alto-adige.html">Alto Adige <small data-regione="alto-adige"></small></a></li>
+            <li><a href="krampus-carinzia.html">Carinzia</a></li>
+            <li><a href="krampus-salisburgo.html">Salisburghese</a></li>
+            <li><a href="krampus-tirolo.html">Tirolo</a></li>
+            <li><a href="krampus-slovenia.html">Slovenia <small data-regione="slovenia"></small></a></li>
+          </ul>
+        </div>
+        <figure class="cornice"><img src="img/oltre-confine.jpg" width="1200" height="797" loading="lazy" alt="Krampus con grandi corna ricurve durante una sfilata notturna"></figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Social: invito a taggare i video -->
+  <section class="social-fascia" id="social" aria-labelledby="social-t">
+    <div class="contenitore social-fascia__griglia">
+      <div>
+        <p class="occhiello">#TrovaKrampus</p>
+        <h2 id="social-t">Vivi l'atmosfera sui social</h2>
+        <p>Hai filmato una sfilata? Pubblica il video con <b>#TrovaKrampus</b> e taggaci: così lo vediamo anche noi e chi cerca la tua sfilata.</p>
+        <p class="social-fascia__stato" data-social-attesa>I profili @trovakrampus su Instagram e TikTok sono in apertura.</p>
+        <div class="azioni">
+          <a class="bottone" data-social="instagram" href="#social">Segui su Instagram</a>
+          <a class="bottone secondario" data-social="tiktok" href="#social">Segui su TikTok</a>
+        </div>
+      </div>
+      <div class="reel-fila" aria-hidden="true">
+        <figure class="reel"><img src="img/famiglia-nicolo.jpg" alt="" loading="lazy" width="1400" height="1175"><span class="reel__tag">#TrovaKrampus</span></figure>
+        <figure class="reel"><img src="img/perchten-belli.jpg" alt="" loading="lazy" width="1400" height="1265"><span class="reel__tag">#TrovaKrampus</span></figure>
+        <figure class="reel"><img src="img/famiglia-bambini.jpg" alt="" loading="lazy" width="1400" height="1400"><span class="reel__tag">#TrovaKrampus</span></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede__griglia">
+      <form class="avvisami" id="avvisami" novalidate>
+        <h2>Avvisami quando escono nuove date nella mia zona</h2>
+        <p>Scrivi il tuo paese o la tua regione: ti scriviamo quando pubblichiamo le date della nuova stagione vicino a te.</p>
+        <div class="avvisami__riga">
+          <label class="nascosto" for="zona">Il tuo paese o la tua regione</label>
+          <input id="zona" name="zona" required placeholder="Es. Belluno, Carinzia…" autocomplete="address-level2">
+          <button class="bottone" type="submit">Avvisami</button>
+        </div>
+        <p class="nota">Si apre il tuo programma di posta con il messaggio già scritto: ci scrivi dal tuo indirizzo e lo usiamo solo per questo avviso. <a href="privacy.html">Privacy</a></p>
+      </form>
+      <div class="segnala-box" id="segnala">
+        <h2>Organizzi una sfilata?</h2>
+        <p>Pro Loco, gruppi Krampus, comuni: mandateci la data e la inseriamo gratis nel calendario. Controlliamo ogni segnalazione prima di pubblicarla.</p>
+        <button class="bottone secondario" type="button" id="apri-segnala">Segnala una sfilata <span class="freccia" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <p><b>Trova Krampus</b> — il calendario delle sfilate dei Krampus e dei Perchten. Le date possono cambiare: verificale sempre sul sito dell'organizzatore.</p>
+    <p>Privacy: questo sito non usa cookie e non raccoglie dati personali. Segnalazioni e avvisi arrivano solo via email. Le città si cercano in un elenco dentro il sito; solo se lì non c’è, il nome viene inviato a Nominatim (OpenStreetMap) per trovarla.</p>
+    <p class="crediti">Foto da Wikimedia Commons: Davide Bon (<a href="https://commons.wikimedia.org/wiki/File:Le_Porte_Dell_Inferno_Krampus_(179450417).jpeg" rel="noopener">CC BY 3.0</a>); Johann Jaritz (<a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_Hoellenteufel_29112013_907.jpg" rel="noopener">CC BY-SA 3.0 AT</a>, <a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_30112012_133.jpg" rel="noopener">CC BY-SA 3.0 AT</a>); Tourismusregion Katschberg-Rennweg (<a href="https://commons.wikimedia.org/wiki/File:Adventmarkt_Krampus_und_Nikolo_(6481043547).jpg" rel="noopener">CC BY-SA 2.0</a>); Jernej Furman (<a href="https://commons.wikimedia.org/wiki/File:Krampus_parade,_People_in_scary_fur_costumes_and_masks_with_hornes_walk_on_the_street_(52700524735).jpg" rel="noopener">CC BY 2.0</a>); Naturpuur (<a href="https://commons.wikimedia.org/wiki/File:Krampus,_Treffen_am_Ossiacher_See,_K%C3%A4rnten,_Austria.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Nikolausfeier_am_Marktplatz_in_Treffen_am_Ossiacher_See,_K%C3%A4rnten.jpg" rel="noopener">CC BY-SA 4.0</a>); böhringer friedrich (<a href="https://commons.wikimedia.org/wiki/File:Nikolaus02.JPG" rel="noopener">CC BY-SA 2.5</a>); Holger Uwe Schmitt (<a href="https://commons.wikimedia.org/wiki/File:Sch%C3%B6nperchten_beim_Pongauer_Perchtenlauf_2017._02.jpg" rel="noopener">CC BY-SA 4.0</a>); Isiwal (<a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchten-9464.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchtenmasken-9458.jpg" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Nikolaus_krampus.jpg" rel="noopener">illustrazione d'epoca</a> e <a href="https://commons.wikimedia.org/wiki/File:Rudolf_Hausleithner_Nikolaus_und_Krampus.jpg" rel="noopener">dipinto di Rudolf Hausleithner</a>, pubblico dominio. Elenco dei luoghi: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Mappa: © OpenStreetMap.</p>
+    <p><a href="chi-siamo.html">Chi siamo</a> · <a href="privacy.html">Privacy</a> · <a href="mappa.html">Mappa a schermo intero</a> · © <span id="anno">2026</span> Trova Krampus</p>
+  </div>
+</footer>
+
+<dialog class="finestra" id="finestra-segnala" aria-labelledby="segnala-t">
+  <button type="button" class="finestra__chiudi" data-chiudi aria-label="Chiudi">×</button>
+  <p class="occhiello">Per gli organizzatori</p>
+  <h2 id="segnala-t">Organizzi una sfilata? Segnalala gratis</h2>
+  <p>Pro Loco, gruppi Krampus, comuni: mandateci la data e la inseriamo nel calendario. Controlliamo ogni segnalazione prima di pubblicarla.</p>
+  <form class="modulo" id="modulo" novalidate>
+    <div class="campo"><label for="paese">Paese</label><input id="paese" name="paese" required autocomplete="off" placeholder="Es. Pedavena"></div>
+    <div class="campo"><label for="provincia">Provincia</label><input id="provincia" name="provincia" maxlength="2" autocomplete="off" placeholder="Es. BL"></div>
+    <div class="campo"><label for="data">Data della sfilata</label><input id="data" name="data" type="date"></div>
+    <div class="campo"><label for="ora">Orario</label><input id="ora" name="ora" type="time"></div>
+    <div class="campo largo"><label for="organizzatore">Chi organizza <span>(Pro Loco, gruppo, comune)</span></label><input id="organizzatore" name="organizzatore" autocomplete="organization"></div>
+    <div class="campo largo"><label for="link">Link ufficiale <span>(sito o pagina social)</span></label><input id="link" name="link" type="url" placeholder="https://"></div>
+    <div class="campo largo"><label for="note">Programma e note <span>(facoltativo)</span></label><textarea id="note" name="note"></textarea></div>
+    <div class="campo largo"><button class="bottone" type="submit">Prepara l'email di segnalazione <span class="freccia" aria-hidden="true">→</span></button></div>
+    <p class="nota">Il pulsante apre il tuo programma di posta con i dati già scritti: non salviamo nulla su questa pagina. Oppure scrivi a <a href="mailto:info@trovakrampus.it">info@trovakrampus.it</a>.</p>
+  </form>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script src="js/suggerimenti.js"></script>
+<script src="js/mappa.js"></script>
+<script src="js/home.js"></script>
+<script type="module" src="js/moments/moments.js"></script>
+</body>
+</html>

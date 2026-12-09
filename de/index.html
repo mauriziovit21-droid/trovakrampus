@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trova Krampus — Krampus-, Perchten- und Parklji-Läufe in deiner Nähe</title>
+<meta name="description" content="Karte und Kalender der Krampus-, Perchten- und Parklji-Läufe in Italien, Österreich und Slowenien: Ort eingeben, Umkreis in km wählen und den nächsten Lauf finden, mit Datum, Uhrzeit und Tipps für Kinder.">
+<link rel="canonical" href="https://trovakrampus.it/de/">
+<link rel="alternate" hreflang="it" href="https://trovakrampus.it/">
+<link rel="alternate" hreflang="en" href="https://trovakrampus.it/en/">
+<link rel="alternate" hreflang="de" href="https://trovakrampus.it/de/">
+<link rel="alternate" hreflang="x-default" href="https://trovakrampus.it/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F1115">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:site_name" content="Trova Krampus">
+<meta property="og:title" content="Trova Krampus — Krampusläufe in deiner Nähe">
+<meta property="og:description" content="Karte, Entfernungen und Kalender der Krampus-, Perchten- und Parklji-Läufe in Italien, Österreich und Slowenien.">
+<meta property="og:url" content="https://trovakrampus.it/de/">
+<meta property="og:image" content="https://trovakrampus.it/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Trova Krampus","url":"https://trovakrampus.it/de/","inLanguage":"de","description":"Karte und Kalender der Krampus-, Perchten- und Parklji-Läufe."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Kostet ein Krampuslauf Eintritt?","acceptedAnswer":{"@type":"Answer","text":"Fast nie. Einige große Läufe verlangen Eintritt, zum Beispiel Toblach und Podkoren: Der Preis steht in der Karte des Laufs."}},
+{"@type":"Question","name":"Wann sollte man da sein?","acceptedAnswer":{"@type":"Answer","text":"Mindestens eine halbe Stunde vorher, um einen Parkplatz und einen guten Platz zu finden. Bei großen Läufen wird das Zentrum gesperrt."}},
+{"@type":"Question","name":"Und wenn es regnet oder schneit?","acceptedAnswer":{"@type":"Answer","text":"Meistens wird trotzdem gelaufen. Bei sehr schlechtem Wetter auf der Seite des Veranstalters nachsehen, sie ist in der Karte verlinkt."}},
+{"@type":"Question","name":"Tun die Krampusse weh?","acceptedAnswer":{"@type":"Answer","text":"Wer in der ersten Reihe steht, bekommt vielleicht ein paar Rutenschläge auf die Beine. Hinter den Absperrungen, ohne zu provozieren und ohne die Hörner anzufassen, ist das Risiko gering."}},
+{"@type":"Question","name":"Was bedeuten „Bestätigt“, „Datum geschätzt“ und „Datum laut Quelle“?","acceptedAnswer":{"@type":"Answer","text":"Bestätigt: Datum und Uhrzeit haben wir an der Quelle nachgeprüft. Datum geschätzt: Es ist das Datum vom Vorjahr oder die Quelle ist unsicher. Datum laut Quelle: das vom Veranstalter oder Tourismusverband veröffentlichte Datum, beim Eintragen an der Quelle gelesen, aber kurz vor dem Lauf noch nicht nachgeprüft."}},
+{"@type":"Question","name":"Wie wird die Entfernung in km berechnet?","acceptedAnswer":{"@type":"Answer","text":"Luftlinie, vom gesuchten Ort (oder deinem Standort) bis zur Ortsmitte des Laufs, gerundet. Mit dem Auto ist der Weg länger, besonders in den Bergen."}}
+]}
+</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../js/moments/moments.js"><link rel="modulepreload" href="../js/moments/lib.js">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/sfilate.css">
+<link rel="stylesheet" href="../css/home-nuova.css">
+<link rel="stylesheet" href="../css/home-chiara.css">
+<link rel="stylesheet" href="../css/suggerimenti.css">
+</head>
+<body class="home-nuova home-chiara" data-dati="../dati/sfilate.json">
+<a class="salta" href="#inhalt">Zum Inhalt</a>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="marchio" href="./" aria-label="Trova Krampus, Startseite">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="tk-luce" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F97316" stop-opacity=".6"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/></radialGradient></defs><path d="M21 17C14 13 10.5 8 9.5 1.5 16 5.5 21 9 26 13z" fill="#E63946"/><path d="M43 17c7-4 10.5-9 11.5-15.5C48 5.5 43 9 38 13z" fill="#E63946"/><path d="M32 61S13.5 41.5 13.5 28.5a18.5 18.5 0 0 1 37 0C50.5 41.5 32 61 32 61z" fill="#14161B" stroke="#E63946" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="24.5" cy="28" rx="8" ry="5.5" fill="url(#tk-luce)"/><ellipse cx="39.5" cy="28" rx="8" ry="5.5" fill="url(#tk-luce)"/><path d="M19 24.5 29.5 28.5 27.6 31.8 19.5 28.2z" fill="#FFB347"/><path d="M45 24.5 34.5 28.5l1.9 3.3 8.1-3.6z" fill="#FFB347"/><path d="M28.8 38.5c-.2 6.5 1.3 12.3 3.2 18.3 1.9-6 3.4-11.8 3.2-18.3-2.1 1-4.3 1-6.4 0z" fill="#E63946"/></svg>
+      <span>Trova <em>Krampus</em></span>
+    </a>
+    <nav class="menu" aria-label="Hauptmenü">
+      <a href="karte.html">Karte im Vollbild</a>
+      <a href="familien.html">Mit Kindern</a>
+      <a href="#confronto">Krampus oder Perchten?</a>
+      <a href="#melden">Lauf melden</a>
+      <span class="menu__social">
+        <a class="social" data-social="instagram" href="#social" aria-label="Trova Krampus auf Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+        <a class="social" data-social="tiktok" href="#social" aria-label="Trova Krampus auf TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.5 3 2.5 5 5.5 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </span>
+      <a class="lingua" href="../" hreflang="it" lang="it" title="Italiano">IT</a> <a class="lingua" href="../en/" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <!-- 1. Suchen und finden: kurzer Einstieg, Suchleiste, Karte + Liste -->
+  <section class="esplora" id="esplora" aria-labelledby="titolo">
+    <div class="braci" aria-hidden="true"></div>
+    <div class="contenitore">
+      <div class="intro">
+        <h1 id="titolo" data-entra style="--i:0"><em>Krampus</em>-, Perchten- und Parklji-Läufe in deiner Nähe</h1>
+        <p class="sottotitolo" data-entra style="--i:1"><b data-totale>265</b> Krampus-, Perchten- und Parklji-Läufe in Italien, Österreich und Slowenien, mit Datum, Uhrzeit und Entfernung von dir. <span class="conto" id="prossima"></span></p>
+      </div>
+
+      <form class="barra-cerca" role="search" data-entra style="--i:2" onsubmit="return false">
+        <label class="cerca-campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="nascosto">Dein Wohn- oder Urlaubsort</span>
+          <input id="testo" type="search" data-suggerimenti data-luoghi="../dati/luoghi/" placeholder="Dein Wohn- oder Urlaubsort…" autocomplete="off">
+        </label>
+        <button class="bottone bottone--posizione" id="vicino" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
+          Meinen Standort nutzen
+        </button>
+        <label class="raggio">
+          <span>Umkreis</span>
+          <select id="raggio" aria-label="Umkreis in km">
+            <option value="">Alle</option>
+            <option value="30">30 km</option>
+            <option value="50">50 km</option>
+            <option value="100">100 km</option>
+            <option value="200">200 km</option>
+          </select>
+        </label>
+        <label class="raggio quando-campo">
+          <span>Wann</span>
+          <select id="quando" aria-label="Wann">
+            <option value="prossime" selected>Kommende</option>
+            <option value="">Alle Termine (auch vergangene)</option>
+            <option value="weekend">Dieses Wochenende</option>
+            <option value="7gg">Nächste 7 Tage</option>
+            <option value="30gg">Nächste 30 Tage</option>
+            <option value="5-6">Krampusnacht 5.–6. Dez.</option>
+            <option value="dicembre">Dezember</option>
+            <option value="gennaio">Jänner · Perchten</option>
+            <option value="giorno">Ein bestimmter Tag…</option>
+          </select>
+          <input id="giorno" type="date" aria-label="Tag wählen" hidden>
+        </label>
+      </form>
+
+      <div class="filtri-riga" data-entra style="--i:3">
+      <button class="filtri-bottone" id="filtri-bottone" type="button" aria-expanded="false" aria-controls="filtri-tipi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter <span class="filtri-scelto" id="filtri-scelto"></span></button>
+      <div class="filtri" id="filtri-tipi" role="group" aria-label="Art des Laufs" hidden>
+        <button class="chip" type="button" data-tipo="" aria-pressed="true">Alle</button>
+        <button class="chip" type="button" data-tipo="krampus" aria-pressed="false">Krampus / Kramperl</button>
+        <button class="chip" type="button" data-tipo="perchten" aria-pressed="false">Perchten</button>
+        <button class="chip" type="button" data-tipo="parklji" aria-pressed="false">Parklji · Slowenien</button>
+        <button class="chip" type="button" data-tipo="famiglie" aria-pressed="false">Für Kinder geeignet</button>
+        <button class="chip" type="button" data-tipo="forte" aria-pressed="false">Groß und wild</button>
+      </div>
+      </div>
+
+      <div class="split" data-entra style="--i:4">
+        <div class="split__mappa">
+          <div id="mappa" role="region" aria-label="Karte der Läufe" tabindex="0"></div>
+          <p class="split__suggerimento" aria-hidden="true">Auf die Karte tippen oder klicken, um sie zu bewegen und zu zoomen</p>
+        </div>
+        <aside class="elenco" id="elenco" aria-label="Liste der Läufe">
+          <div class="conteggio">
+            <span id="conteggio">Läufe werden geladen…</span>
+            <span class="ordine" role="group" aria-label="Sortieren">
+              <button type="button" data-ordine="vicine" aria-pressed="true">Am nächsten</button>
+              <button type="button" data-ordine="data" aria-pressed="false">Am frühesten</button>
+            </span>
+          </div>
+          <div id="trovato" class="trovato" aria-live="polite" hidden></div>
+          <div id="voci"></div>
+        </aside>
+      </div>
+      <button class="interruttore" id="interruttore" type="button">🗺 Karte</button>
+      <p class="nota-dati">Die Termine stammen von Gemeinden, Tourismusverbänden und den Gruppen: Vor der Anreise immer die Seite des Veranstalters prüfen. „Bestätigt“ heißt, dass wir den Termin kurz vor dem Lauf nachgeprüft haben.</p>
+    </div>
+  </section>
+
+  <!-- 2. Kultur und Brauchtum: heller Hintergrund zum Lesen -->
+  <div class="chiaro">
+    <section id="confronto" aria-labelledby="confronto-t">
+      <div class="contenitore">
+        <div class="testa">
+          <div>
+            <p class="occhiello">Drei Bräuche, ein Alpenbogen</p>
+            <h2 id="confronto-t">Krampus, Perchten und Parklji: die Unterschiede</h2>
+          </div>
+          <p>Sie sehen sich so ähnlich, dass sie oft gemeinsam laufen, haben aber andere Termine, Gegenden und Bedeutungen. <a class="link" href="krampus-oder-perchten.html">Der Ratgeber mit Fotos →</a></p>
+        </div>
+        <div class="confronto">
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="../img/scheda/maschera.jpg" width="880" height="586" loading="lazy" alt="Krampus mit heller Maske, Hörnern und Reißzähnen bei einem nächtlichen Lauf"></figure>
+            <h3>Krampus</h3>
+            <p class="figura-card__nomi">Kramperl, Bartl, Tuifl</p>
+            <dl>
+              <div><dt>Wann</dt><dd>Ende November bis 6. Dezember, vor allem am Abend des 5.</dd></div>
+              <div><dt>Wo</dt><dd>Südtirol, Tirol, Kärnten, Steiermark, Kanaltal</dd></div>
+              <div><dt>Mit wem</dt><dd>Immer mit dem Nikolaus</dd></div>
+              <div><dt>Bedeutung</dt><dd>Der Teufel im Dienst des Heiligen: Er erschreckt und „bestraft“ die schlimmen Kinder</dd></div>
+            </dl>
+          </article>
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="../img/scheda/perchten-brutti.jpg" width="880" height="1173" loading="lazy" alt="Holzgeschnitzte Schiachperchten-Maske mit Hörnern und Fell"></figure>
+            <h3>Perchten</h3>
+            <p class="figura-card__nomi">Schiachperchten und Schönperchten</p>
+            <dl>
+              <div><dt>Wann</dt><dd>Von Weihnachten bis Dreikönig, in den Raunächten; manche Läufe schon im Dezember</dd></div>
+              <div><dt>Wo</dt><dd>Salzburger Land (Pongau, Gastein), Tirol, Bayern; einige Gruppen im Friaul</dd></div>
+              <div><dt>Mit wem</dt><dd>Allein, in Gruppen: kein Heiliger</dd></div>
+              <div><dt>Bedeutung</dt><dd>Den Winter und böse Geister vertreiben, Glück fürs neue Jahr bringen</dd></div>
+            </dl>
+          </article>
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="../img/scheda/cap4-sfilata.jpg" width="880" height="586" loading="lazy" alt="Lauf der Parklji in Fell und gehörnten Masken durch die Straßen in Slowenien"></figure>
+            <h3>Parklji</h3>
+            <p class="figura-card__nomi">Einzahl Parkelj; in manchen Orten „Parkeljni“</p>
+            <dl>
+              <div><dt>Wann</dt><dd>Miklavž kommt am Vorabend von Nikolaus, am 5. Dezember; die Parklji-Läufe gehen von November bis Mitte Dezember</dd></div>
+              <div><dt>Wo</dt><dd>Slowenien, von Podkoren bei Kranjska Gora bis Goričane bei Ljubljana</dd></div>
+              <div><dt>Mit wem</dt><dd>Mit Miklavž, dem slowenischen Nikolaus, und seinen Engeln</dd></div>
+              <div><dt>Bedeutung</dt><dd>Teufel in Schaffellen mit Ketten; zu Hause isst man Brot in Parkelj-Form, der Sieg des Guten über den Teufel</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="storia" data-moment="photo-chapters" aria-labelledby="storia-t">
+      <div class="wrap mo-ph">
+        <div class="mo-ph__head"><h2 id="storia-t">Vier Jahrhunderte Krampus</h2><p>Von den Nikolausspielen des 16. Jahrhunderts bis zu Läufen mit Hunderten Masken: wie der Teufel der Alpen entstand.</p></div>
+        <ol class="mo-ph__list">
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/cap1-incisione.jpg" alt="Alte Darstellung des Nikolaus mit dem Krampus" width="1200" height="1066" loading="lazy"></figure>
+            <h3><small>Ende des 16. Jahrhunderts</small>Der Teufel der Nikolausspiele</h3>
+            <p>Der Krampus taucht in den Quellen als Teufel der Nikolausspiele auf, die durch die Dörfer in Tirol, Bayern und der Steiermark zogen. Der Name kommt vielleicht von <em>Krampen</em>, „Kralle“.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/cap2-dipinto.jpg" alt="Gemälde von Nikolaus und Krampus vor Kindern" width="1400" height="1132" loading="lazy"></figure>
+            <h3><small>1890–1914</small>„Gruß vom Krampus“</h3>
+            <p>Um 1900 schickte man sich Krampuskarten, Maler porträtierten ihn, und in österreichischen Konditoreien gab es Krampusse aus Dörrzwetschken.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/cap3-nicolo.jpg" alt="Nikolaus und ein Krampus auf einem Adventmarkt" width="1400" height="933" loading="lazy"></figure>
+            <h3><small>Jeden 5. Dezember</small>Der Nikolaus und seine Krampusse</h3>
+            <p>Am Vorabend von Nikolaus beschenkt der Heilige die braven Kinder, und die Krampusse erschrecken mit Glocken und Ruten die schlimmen. In Südtirol heißt er Tuifl, der Teufel.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/famiglia-pubblico.jpg" alt="Ein Krampus mit heller Maske und Fell geht unter der Weihnachtsbeleuchtung durch das Publikum" width="1400" height="974" loading="lazy"></figure>
+            <h3><small>Seit den 1970er-Jahren</small>Die großen Läufe</h3>
+            <p>Mitte des 20. Jahrhunderts fast verschwunden, kam der Krampus mit den Dorfgruppen zurück. In Toblach, wo der Lauf 1996 mit etwa sechzig Krampussen begann, wurden 2026 800–900 aus 50 Gruppen erwartet. Die Masken werden noch von Hand geschnitzt.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="frase schermo" data-moment="word-highlight" aria-label="Warum Trova Krampus">
+      <div class="wrap">
+        <p class="mo-wh__text">Die Termine sind über Gemeindeseiten, Tourismusverbände und Gruppenseiten verstreut. Wir bringen sie alle <strong>auf eine einzige Karte</strong>, jeden einzeln geprüft.</p>
+      </div>
+    </section>
+
+    <section id="curiosita" class="banda-scura" aria-labelledby="curiosita-t">
+      <div class="contenitore sapevi">
+        <div>
+          <p class="occhiello">Wissenswertes</p>
+          <h2 id="curiosita-t">Schon gewusst?</h2>
+          <ol>
+            <li><b>Eine handgeschnitzte Maske</b> braucht etwa 30 Stunden Arbeit, kostet ab 500 € und kann bis zu 13 kg wiegen.</li>
+            <li><b>Krampus und Perchten sind nicht dasselbe:</b> Die Perchten laufen später, bis Dreikönig, und vertreiben den Winter. <a class="link" href="krampus-oder-perchten.html">Die Unterschiede, mit Fotos →</a></li>
+            <li><b>„Krampus-Zoos“:</b> Tagsüber dürfen Kinder sie streicheln und unter die Maske schauen.</li>
+            <li><b>Es heißt, in den 1930er-Jahren</b> habe die österreichische Regierung Dollfuß den Krampus verboten: Die Quellen sind sich nicht einig, ein offizielles Verbot ist nicht belegt. <a class="link" href="wahr-oder-legende.html">Wahr oder Legende? →</a></li>
+            <li><b>Mit kleinen Kindern</b> besser hinter den Absperrungen bleiben: Die Krampusse treffen die erste Reihe mit der Rute. <a class="link" href="familien.html">Der Familien-Ratgeber →</a></li>
+          </ol>
+        </div>
+        <figure class="cornice"><img src="../img/perchten-maschere.jpg" width="1400" height="933" loading="lazy" alt="Eine Wand voller holzgeschnitzter Krampus- und Perchtenmasken mit echten Hörnern"></figure>
+      </div>
+    </section>
+
+    <section id="consigli" aria-labelledby="consigli-t">
+      <div class="contenitore">
+        <div class="testa">
+          <div>
+            <p class="occhiello">Vor der Anreise</p>
+            <h2 id="consigli-t">Sechs Tipps für den ersten Lauf</h2>
+          </div>
+          <p>Ein bisschen Angst gehört dazu, zu viel verdirbt den Abend. <a class="link" href="familien.html">Der ganze Familien-Ratgeber →</a></p>
+        </div>
+        <ol class="consigli">
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Eine halbe Stunde früher kommen.</b> So findest du einen Parkplatz und einen guten Platz: Bei großen Läufen wird das Zentrum gesperrt.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2"/><path d="M14 21v-1a3 3 0 0 1 6 0v1"/></svg></span><b>Mit Kleinen nicht in die erste Reihe.</b> Die Krampusse treffen alle an der Absperrung mit der Rute, meistens an den Beinen.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/></svg></span><b>Nie an die Hörner greifen.</b> Wer die Maske trägt, sieht wenig, und ein Ruck kann den Nacken verletzen.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg></span><b>Zwiebellook und feste Schuhe.</b> Man steht lange, am Abend, in den Bergen und im Dezember.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="15" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M8 18c0-3.3 2-6 4.5-6s4.5 2.7 4.5 6c0 1.8-2 2.5-4.5 2.5S8 19.8 8 18z"/></svg></span><b>Der Hund bleibt zu Hause.</b> Glocken, Fackeln und Menschenmengen machen ihm Angst.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 14h3"/></svg></span><b>Ausweis der Kinder</b> für Italien oder Slowenien, und eine Eintrittskarte, wenn der Lauf eine verlangt.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-t">
+      <div class="contenitore faq">
+        <div>
+          <p class="occhiello">Fragen</p>
+          <h2 id="faq-t">Häufige Fragen</h2>
+        </div>
+        <div class="faq__lista">
+          <details><summary>Kostet ein Lauf Eintritt?</summary><p>Fast nie. Einige große Läufe verlangen Eintritt, zum Beispiel Toblach und Podkoren: Der Preis steht in der Karte des Laufs.</p></details>
+          <details><summary>Wann sollte man da sein?</summary><p>Mindestens eine halbe Stunde vorher, um einen Parkplatz und einen guten Platz zu finden. Bei großen Läufen wird das Zentrum gesperrt.</p></details>
+          <details><summary>Und wenn es regnet oder schneit?</summary><p>Meistens wird trotzdem gelaufen. Bei sehr schlechtem Wetter auf der Seite des Veranstalters nachsehen, sie ist in der Karte verlinkt.</p></details>
+          <details><summary>Tun die Krampusse weh?</summary><p>Wer in der ersten Reihe steht, bekommt vielleicht ein paar Rutenschläge auf die Beine. Hinter den Absperrungen, ohne zu provozieren und ohne die Hörner anzufassen, ist das Risiko gering.</p></details>
+          <details><summary>Und wenn sich mein Kind fürchtet?</summary><p>Nimm es auf den Arm, geh ein paar Schritte zurück und sprich ruhig mit ihm. Kein Auslachen und keine Eile: Nächstes Jahr kann man es wieder versuchen.</p></details>
+          <details><summary>Was bedeuten „Bestätigt“, „Datum geschätzt“ und „Datum laut Quelle“?</summary><p><b>Bestätigt</b>: Datum und Uhrzeit haben wir an der Quelle nachgeprüft. <b>Datum geschätzt</b>: Es ist das Datum vom Vorjahr oder die Quelle ist unsicher. <b>Datum laut Quelle</b>: das vom Veranstalter oder Tourismusverband veröffentlichte Datum, beim Eintragen an der Quelle gelesen, aber kurz vor dem Lauf noch nicht nachgeprüft.</p></details>
+          <details><summary>Wie wird die Entfernung in km berechnet?</summary><p>Luftlinie, vom gesuchten Ort (oder deinem Standort) bis zur Ortsmitte des Laufs, gerundet. Mit dem Auto ist der Weg länger, besonders in den Bergen.</p></details>
+          <details><summary>Welche Läufe sind „für Kinder geeignet“?</summary><p>Die, die laut Quellen für die Kleinen gedacht sind, und die mit dem Nikolaus, die meist ruhiger sind. „Groß und wild“ sind Abendläufe mit Hunderten Figuren oder mit Feuer: besser ab 9 Jahren.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="dove" aria-labelledby="dove-t">
+      <div class="contenitore dove">
+        <div>
+          <p class="occhiello">Wo</p>
+          <h2 id="dove-t">Die Läufe nach Regionen</h2>
+          <p class="testo-dove">Wir beginnen dort, wo die meisten Krampusse laufen, von Venetien bis Südtirol, mit Österreich und Slowenien eine Autostunde entfernt.</p>
+          <ul class="regioni-lista" id="regioni">
+            <li><a href="krampus-venetien.html">Venetien <small data-regione="veneto"></small></a></li>
+            <li><a href="krampus-friaul.html">Friaul-Julisch Venetien <small data-regione="friuli-venezia-giulia"></small></a></li>
+            <li><a href="krampus-trentino.html">Trentino <small data-regione="trentino"></small></a></li>
+            <li><a href="krampus-suedtirol.html">Südtirol <small data-regione="alto-adige"></small></a></li>
+            <li><a href="krampus-kaernten.html">Kärnten</a></li>
+            <li><a href="krampus-salzburg.html">Salzburger Land</a></li>
+            <li><a href="krampus-tirol.html">Tirol</a></li>
+            <li><a href="krampus-slowenien.html">Slowenien <small data-regione="slovenia"></small></a></li>
+          </ul>
+        </div>
+        <figure class="cornice"><img src="../img/oltre-confine.jpg" width="1200" height="797" loading="lazy" alt="Krampus mit großen geschwungenen Hörnern bei einem nächtlichen Lauf"></figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Social: Einladung, Videos zu markieren -->
+  <section class="social-fascia" id="social" aria-labelledby="social-t">
+    <div class="contenitore social-fascia__griglia">
+      <div>
+        <p class="occhiello">#TrovaKrampus</p>
+        <h2 id="social-t">Die Stimmung auf Social Media</h2>
+        <p>Einen Lauf gefilmt? Poste das Video mit <b>#TrovaKrampus</b> und markiere uns: So sehen wir es, und alle, die deinen Lauf suchen, auch.</p>
+        <p class="social-fascia__stato" data-social-attesa>Die Profile @trovakrampus auf Instagram und TikTok kommen bald.</p>
+        <div class="azioni">
+          <a class="bottone" data-social="instagram" href="#social">Auf Instagram folgen</a>
+          <a class="bottone secondario" data-social="tiktok" href="#social">Auf TikTok folgen</a>
+        </div>
+      </div>
+      <div class="reel-fila" aria-hidden="true">
+        <figure class="reel"><img src="../img/famiglia-nicolo.jpg" alt="" loading="lazy" width="1400" height="1175"><span class="reel__tag">#TrovaKrampus</span></figure>
+        <figure class="reel"><img src="../img/perchten-belli.jpg" alt="" loading="lazy" width="1400" height="1265"><span class="reel__tag">#TrovaKrampus</span></figure>
+        <figure class="reel"><img src="../img/famiglia-bambini.jpg" alt="" loading="lazy" width="1400" height="1400"><span class="reel__tag">#TrovaKrampus</span></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede__griglia">
+      <form class="avvisami" id="avvisami" novalidate>
+        <h2>Benachrichtige mich bei neuen Terminen in meiner Gegend</h2>
+        <p>Schreib deinen Ort oder deine Region: Wir melden uns, wenn wir die Termine der neuen Saison in deiner Nähe veröffentlichen.</p>
+        <div class="avvisami__riga">
+          <label class="nascosto" for="zona">Dein Ort oder deine Region</label>
+          <input id="zona" name="zona" required placeholder="z. B. Lienz, Kärnten…" autocomplete="address-level2">
+          <button class="bottone" type="submit">Benachrichtigen</button>
+        </div>
+        <p class="nota">Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht: Du schreibst uns von deiner eigenen Adresse, und wir nutzen sie nur für diese Benachrichtigung. <a href="datenschutz.html">Datenschutz</a></p>
+      </form>
+      <div class="segnala-box" id="melden">
+        <h2>Du organisierst einen Lauf?</h2>
+        <p>Krampusgruppen, Gemeinden, Tourismusverbände: Schickt uns den Termin, wir tragen ihn kostenlos in den Kalender ein. Jede Meldung prüfen wir vor der Veröffentlichung.</p>
+        <button class="bottone secondario" type="button" id="apri-segnala">Lauf melden <span class="freccia" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <p><b>Trova Krampus</b> — der Kalender der Krampus- und Perchtenläufe. Termine können sich ändern: Prüft sie immer auf der Seite des Veranstalters.</p>
+    <p>Datenschutz: Diese Seite verwendet keine Cookies und sammelt keine personenbezogenen Daten. Meldungen und Benachrichtigungen kommen nur per E-Mail. Orte werden in einer Liste auf der Seite gesucht; nur wenn ein Ort dort fehlt, wird sein Name an Nominatim (OpenStreetMap) geschickt.</p>
+    <p class="crediti">Fotos von Wikimedia Commons: Davide Bon (<a href="https://commons.wikimedia.org/wiki/File:Le_Porte_Dell_Inferno_Krampus_(179450417).jpeg" rel="noopener">CC BY 3.0</a>); Johann Jaritz (<a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_Hoellenteufel_29112013_907.jpg" rel="noopener">CC BY-SA 3.0 AT</a>, <a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_30112012_133.jpg" rel="noopener">CC BY-SA 3.0 AT</a>); Tourismusregion Katschberg-Rennweg (<a href="https://commons.wikimedia.org/wiki/File:Adventmarkt_Krampus_und_Nikolo_(6481043547).jpg" rel="noopener">CC BY-SA 2.0</a>); Jernej Furman (<a href="https://commons.wikimedia.org/wiki/File:Krampus_parade,_People_in_scary_fur_costumes_and_masks_with_hornes_walk_on_the_street_(52700524735).jpg" rel="noopener">CC BY 2.0</a>); Naturpuur (<a href="https://commons.wikimedia.org/wiki/File:Krampus,_Treffen_am_Ossiacher_See,_K%C3%A4rnten,_Austria.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Nikolausfeier_am_Marktplatz_in_Treffen_am_Ossiacher_See,_K%C3%A4rnten.jpg" rel="noopener">CC BY-SA 4.0</a>); böhringer friedrich (<a href="https://commons.wikimedia.org/wiki/File:Nikolaus02.JPG" rel="noopener">CC BY-SA 2.5</a>); Holger Uwe Schmitt (<a href="https://commons.wikimedia.org/wiki/File:Sch%C3%B6nperchten_beim_Pongauer_Perchtenlauf_2017._02.jpg" rel="noopener">CC BY-SA 4.0</a>); Isiwal (<a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchten-9464.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchtenmasken-9458.jpg" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Nikolaus_krampus.jpg" rel="noopener">historische Illustration</a> und <a href="https://commons.wikimedia.org/wiki/File:Rudolf_Hausleithner_Nikolaus_und_Krampus.jpg" rel="noopener">Gemälde von Rudolf Hausleithner</a>, gemeinfrei. Ortsliste: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Karte: © OpenStreetMap.</p>
+    <p><a href="ueber-uns.html">Über uns</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="karte.html">Karte im Vollbild</a> · © <span id="anno">2026</span> Trova Krampus</p>
+  </div>
+</footer>
+
+<dialog class="finestra" id="finestra-segnala" aria-labelledby="segnala-t">
+  <button type="button" class="finestra__chiudi" data-chiudi aria-label="Schließen">×</button>
+  <p class="occhiello">Für Veranstalter</p>
+  <h2 id="segnala-t">Du organisierst einen Lauf? Kostenlos melden</h2>
+  <p>Krampusgruppen, Gemeinden, Tourismusverbände: Schickt uns den Termin, wir tragen ihn in den Kalender ein. Jede Meldung prüfen wir vor der Veröffentlichung.</p>
+  <form class="modulo" id="modulo" novalidate>
+    <div class="campo"><label for="paese">Ort</label><input id="paese" name="paese" required autocomplete="off" placeholder="z. B. Toblach"></div>
+    <div class="campo"><label for="provincia">Bezirk oder Region</label><input id="provincia" name="provincia" maxlength="20" autocomplete="off" placeholder="z. B. BZ, Tirol"></div>
+    <div class="campo"><label for="data">Datum des Laufs</label><input id="data" name="data" type="date"></div>
+    <div class="campo"><label for="ora">Uhrzeit</label><input id="ora" name="ora" type="time"></div>
+    <div class="campo largo"><label for="organizzatore">Veranstalter <span>(Gruppe, Gemeinde, Tourismusverband)</span></label><input id="organizzatore" name="organizzatore" autocomplete="organization"></div>
+    <div class="campo largo"><label for="link">Offizieller Link <span>(Webseite oder Social-Media-Seite)</span></label><input id="link" name="link" type="url" placeholder="https://"></div>
+    <div class="campo largo"><label for="note">Programm und Hinweise <span>(optional)</span></label><textarea id="note" name="note"></textarea></div>
+    <div class="campo largo"><button class="bottone" type="submit">Meldungs-E-Mail vorbereiten <span class="freccia" aria-hidden="true">→</span></button></div>
+    <p class="nota">Der Knopf öffnet dein E-Mail-Programm mit den ausgefüllten Angaben: Auf dieser Seite speichern wir nichts. Oder schreib an <a href="mailto:info@trovakrampus.it">info@trovakrampus.it</a>.</p>
+  </form>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script src="../js/suggerimenti.js"></script>
+<script src="../js/mappa.js"></script>
+<script src="../js/home.js"></script>
+<script type="module" src="../js/moments/moments.js"></script>
+</body>
+</html>

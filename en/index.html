@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trova Krampus — Krampus, Perchten and Parklji parades near you</title>
+<meta name="description" content="Map and calendar of Krampus, Perchten and Parklji parades in Italy, Austria and Slovenia: search your town, pick a radius in km and find the nearest parade, with dates, times and tips for children.">
+<link rel="canonical" href="https://trovakrampus.it/en/">
+<link rel="alternate" hreflang="it" href="https://trovakrampus.it/">
+<link rel="alternate" hreflang="en" href="https://trovakrampus.it/en/">
+<link rel="alternate" hreflang="de" href="https://trovakrampus.it/de/">
+<link rel="alternate" hreflang="x-default" href="https://trovakrampus.it/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F1115">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Trova Krampus">
+<meta property="og:title" content="Trova Krampus — Krampus parades near you">
+<meta property="og:description" content="Map, distances and calendar of Krampus, Perchten and Parklji parades in Italy, Austria and Slovenia.">
+<meta property="og:url" content="https://trovakrampus.it/en/">
+<meta property="og:image" content="https://trovakrampus.it/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Trova Krampus","url":"https://trovakrampus.it/en/","inLanguage":"en","description":"Map and calendar of Krampus, Perchten and Parklji parades."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do you have to pay to see a Krampus parade?","acceptedAnswer":{"@type":"Answer","text":"Almost never. A few big parades sell tickets, for example Toblach/Dobbiaco and Podkoren: the price is in the parade's card."}},
+{"@type":"Question","name":"When should we arrive?","acceptedAnswer":{"@type":"Answer","text":"At least half an hour early, to find parking and a good spot. The big parades close the streets of the town centre."}},
+{"@type":"Question","name":"What if it rains or snows?","acceptedAnswer":{"@type":"Answer","text":"The parade usually goes ahead. In very bad weather check the organiser's page, linked in the parade's card."}},
+{"@type":"Question","name":"Do the Krampus hurt?","acceptedAnswer":{"@type":"Answer","text":"People in the front row may get a few taps of the rod on their legs. Behind the barriers, without teasing them or touching their horns, the risk is minimal."}},
+{"@type":"Question","name":"What do “Confirmed”, “Estimated date” and “Date from source” mean?","acceptedAnswer":{"@type":"Answer","text":"Confirmed: we have re-checked date and time at the source. Estimated date: the date is last year's or the source is weak. Date from source: the date published by the organiser or tourist board, read at the source when we added it but not yet re-checked close to the parade."}},
+{"@type":"Question","name":"How do you work out the distance in km?","acceptedAnswer":{"@type":"Answer","text":"As the crow flies, from the town you search for (or your location) to the centre of the parade's town, rounded. By car the road is longer, especially in the mountains."}}
+]}
+</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../js/moments/moments.js"><link rel="modulepreload" href="../js/moments/lib.js">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/sfilate.css">
+<link rel="stylesheet" href="../css/home-nuova.css">
+<link rel="stylesheet" href="../css/home-chiara.css">
+<link rel="stylesheet" href="../css/suggerimenti.css">
+</head>
+<body class="home-nuova home-chiara" data-dati="../dati/sfilate.json">
+<a class="salta" href="#main">Skip to content</a>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="marchio" href="./" aria-label="Trova Krampus, home page">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="tk-luce" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F97316" stop-opacity=".6"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/></radialGradient></defs><path d="M21 17C14 13 10.5 8 9.5 1.5 16 5.5 21 9 26 13z" fill="#E63946"/><path d="M43 17c7-4 10.5-9 11.5-15.5C48 5.5 43 9 38 13z" fill="#E63946"/><path d="M32 61S13.5 41.5 13.5 28.5a18.5 18.5 0 0 1 37 0C50.5 41.5 32 61 32 61z" fill="#14161B" stroke="#E63946" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="24.5" cy="28" rx="8" ry="5.5" fill="url(#tk-luce)"/><ellipse cx="39.5" cy="28" rx="8" ry="5.5" fill="url(#tk-luce)"/><path d="M19 24.5 29.5 28.5 27.6 31.8 19.5 28.2z" fill="#FFB347"/><path d="M45 24.5 34.5 28.5l1.9 3.3 8.1-3.6z" fill="#FFB347"/><path d="M28.8 38.5c-.2 6.5 1.3 12.3 3.2 18.3 1.9-6 3.4-11.8 3.2-18.3-2.1 1-4.3 1-6.4 0z" fill="#E63946"/></svg>
+      <span>Trova <em>Krampus</em></span>
+    </a>
+    <nav class="menu" aria-label="Main menu">
+      <a href="map.html">Full-screen map</a>
+      <a href="family-guide.html">With children</a>
+      <a href="#confronto">Krampus or Perchten?</a>
+      <a href="#report">Add a parade</a>
+      <span class="menu__social">
+        <a class="social" data-social="instagram" href="#social" aria-label="Trova Krampus on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+        <a class="social" data-social="tiktok" href="#social" aria-label="Trova Krampus on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.5 3 2.5 5 5.5 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </span>
+      <a class="lingua" href="../" hreflang="it" lang="it" title="Italiano">IT</a> <a class="lingua" href="../de/" hreflang="de" lang="de" title="Deutsch">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Search and find: compact intro, search bar, map + list -->
+  <section class="esplora" id="esplora" aria-labelledby="titolo">
+    <div class="braci" aria-hidden="true"></div>
+    <div class="contenitore">
+      <div class="intro">
+        <h1 id="titolo" data-entra style="--i:0"><em>Krampus</em>, Perchten and Parklji parades near you</h1>
+        <p class="sottotitolo" data-entra style="--i:1"><b data-totale>265</b> Krampus, Perchten and Parklji parades across Italy, Austria and Slovenia, with dates, times and the distance from where you are. <span class="conto" id="prossima"></span></p>
+      </div>
+
+      <form class="barra-cerca" role="search" data-entra style="--i:2" onsubmit="return false">
+        <label class="cerca-campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="nascosto">Your town or holiday resort</span>
+          <input id="testo" type="search" data-suggerimenti data-luoghi="../dati/luoghi/" placeholder="Your town or holiday resort…" autocomplete="off">
+        </label>
+        <button class="bottone bottone--posizione" id="vicino" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
+          Use my location
+        </button>
+        <label class="raggio">
+          <span>Radius</span>
+          <select id="raggio" aria-label="Radius in km">
+            <option value="">All</option>
+            <option value="30">30 km</option>
+            <option value="50">50 km</option>
+            <option value="100">100 km</option>
+            <option value="200">200 km</option>
+          </select>
+        </label>
+        <label class="raggio quando-campo">
+          <span>When</span>
+          <select id="quando" aria-label="When">
+            <option value="prossime" selected>Upcoming</option>
+            <option value="">All dates (past ones too)</option>
+            <option value="weekend">This weekend</option>
+            <option value="7gg">Next 7 days</option>
+            <option value="30gg">Next 30 days</option>
+            <option value="5-6">Krampusnacht 5–6 Dec</option>
+            <option value="dicembre">December</option>
+            <option value="gennaio">January · Perchten</option>
+            <option value="giorno">A specific day…</option>
+          </select>
+          <input id="giorno" type="date" aria-label="Choose the day" hidden>
+        </label>
+      </form>
+
+      <div class="filtri-riga" data-entra style="--i:3">
+      <button class="filtri-bottone" id="filtri-bottone" type="button" aria-expanded="false" aria-controls="filtri-tipi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters <span class="filtri-scelto" id="filtri-scelto"></span></button>
+      <div class="filtri" id="filtri-tipi" role="group" aria-label="Type of parade" hidden>
+        <button class="chip" type="button" data-tipo="" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-tipo="krampus" aria-pressed="false">Krampus / Kramperl</button>
+        <button class="chip" type="button" data-tipo="perchten" aria-pressed="false">Perchten</button>
+        <button class="chip" type="button" data-tipo="parklji" aria-pressed="false">Parklji · Slovenia</button>
+        <button class="chip" type="button" data-tipo="famiglie" aria-pressed="false">Good for children</button>
+        <button class="chip" type="button" data-tipo="forte" aria-pressed="false">Big and intense</button>
+      </div>
+      </div>
+
+      <div class="split" data-entra style="--i:4">
+        <div class="split__mappa">
+          <div id="mappa" role="region" aria-label="Map of the parades" tabindex="0"></div>
+          <p class="split__suggerimento" aria-hidden="true">Tap or click the map to move and zoom</p>
+        </div>
+        <aside class="elenco" id="elenco" aria-label="List of parades">
+          <div class="conteggio">
+            <span id="conteggio">Loading the parades…</span>
+            <span class="ordine" role="group" aria-label="Sort">
+              <button type="button" data-ordine="vicine" aria-pressed="true">Nearest</button>
+              <button type="button" data-ordine="data" aria-pressed="false">Soonest</button>
+            </span>
+          </div>
+          <div id="trovato" class="trovato" aria-live="polite" hidden></div>
+          <div id="voci"></div>
+        </aside>
+      </div>
+      <button class="interruttore" id="interruttore" type="button">🗺 Map</button>
+      <p class="nota-dati">Dates come from town halls, tourist boards and the Krampus groups: always check the organiser's website before you set off. “Confirmed” means we re-checked it close to the parade.</p>
+    </div>
+  </section>
+
+  <!-- 2. Culture and traditions: light background, to read at leisure -->
+  <div class="chiaro">
+    <section id="confronto" aria-labelledby="confronto-t">
+      <div class="contenitore">
+        <div class="testa">
+          <div>
+            <p class="occhiello">Three traditions, one Alpine arc</p>
+            <h2 id="confronto-t">Krampus, Perchten and Parklji: the differences</h2>
+          </div>
+          <p>They look so alike that they often walk together, but their dates, areas and meanings differ. <a class="link" href="krampus-or-perchten.html">The guide with photos →</a></p>
+        </div>
+        <div class="confronto">
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="../img/scheda/maschera.jpg" width="880" height="586" loading="lazy" alt="Krampus with a pale mask, horns and fangs during a night parade"></figure>
+            <h3>Krampus</h3>
+            <p class="figura-card__nomi">Kramperl, Bartl, Tuifl</p>
+            <dl>
+              <div><dt>When</dt><dd>Late November to 6 December, above all on the evening of the 5th</dd></div>
+              <div><dt>Where</dt><dd>South Tyrol, Tyrol, Carinthia, Styria, the Tarvisio area</dd></div>
+              <div><dt>With whom</dt><dd>Always with St Nicholas</dd></div>
+              <div><dt>Meaning</dt><dd>The devil in the saint's service: he scares and “punishes” naughty children</dd></div>
+            </dl>
+          </article>
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="../img/scheda/perchten-brutti.jpg" width="880" height="1173" loading="lazy" alt="Schiachperchten mask carved in wood, with horns and fur"></figure>
+            <h3>Perchten</h3>
+            <p class="figura-card__nomi">Schiachperchten and Schönperchten</p>
+            <dl>
+              <div><dt>When</dt><dd>From Christmas to Epiphany, in the “Rauhnächte”; some runs already in December</dd></div>
+              <div><dt>Where</dt><dd>Salzburg region (Pongau, Gastein), Tyrol, Bavaria; a few groups in Friuli</dd></div>
+              <div><dt>With whom</dt><dd>On their own, in groups: no saint</dd></div>
+              <div><dt>Meaning</dt><dd>Chasing away winter and evil spirits, bringing luck for the new year</dd></div>
+            </dl>
+          </article>
+          <article class="figura-card">
+            <figure class="figura-card__foto"><img src="../img/scheda/cap4-sfilata.jpg" width="880" height="586" loading="lazy" alt="Parade of parklji in fur and horned masks through the streets in Slovenia"></figure>
+            <h3>Parklji</h3>
+            <p class="figura-card__nomi">singular parkelj; in some villages “parkeljni”</p>
+            <dl>
+              <div><dt>When</dt><dd>Miklavž arrives on the eve of St Nicholas, 5 December; parklji parades run from November to mid-December</dd></div>
+              <div><dt>Where</dt><dd>Slovenia, from Podkoren near Kranjska Gora to Goričane near Ljubljana</dd></div>
+              <div><dt>With whom</dt><dd>With Miklavž, the Slovenian St Nicholas, and his angels</dd></div>
+              <div><dt>Meaning</dt><dd>Devils in sheepskins and chains; at home people eat parkelj-shaped bread, good defeating the devil</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="storia" data-moment="photo-chapters" aria-labelledby="storia-t">
+      <div class="wrap mo-ph">
+        <div class="mo-ph__head"><h2 id="storia-t">Four centuries of Krampus</h2><p>From the St Nicholas plays of the 1500s to parades with hundreds of masks: how the devil of the Alps was born.</p></div>
+        <ol class="mo-ph__list">
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/cap1-incisione.jpg" alt="Old illustration of St Nicholas with the Krampus" width="1200" height="1066" loading="lazy"></figure>
+            <h3><small>Late 1500s</small>The devil of the St Nicholas plays</h3>
+            <p>The Krampus appears in records as the devil of the St Nicholas plays that toured the villages of Tyrol, Bavaria and Styria. The name may come from <em>Krampen</em>, “claw”.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/cap2-dipinto.jpg" alt="Painting of St Nicholas and the Krampus in front of children" width="1400" height="1132" loading="lazy"></figure>
+            <h3><small>1890–1914</small>“Greetings from the Krampus”</h3>
+            <p>Around 1900 people sent each other Krampus postcards, painters portrayed him and Austrian pastry shops sold Krampus figures made of dried plums.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/cap3-nicolo.jpg" alt="St Nicholas and a Krampus at an Advent market" width="1400" height="933" loading="lazy"></figure>
+            <h3><small>Every 5 December</small>St Nicholas and his Krampus</h3>
+            <p>On the eve of St Nicholas the saint rewards good children while the Krampus, with cowbells and rods, scare the naughty ones. In South Tyrol he is called Tuifl, the devil.</p>
+          </li>
+          <li class="mo-ph__ch">
+            <figure class="mo-ph__pic"><img src="../img/famiglia-pubblico.jpg" alt="A Krampus with a pale mask and fur walks through the crowd under the Christmas lights" width="1400" height="974" loading="lazy"></figure>
+            <h3><small>Since the 1970s</small>The big parades</h3>
+            <p>Almost gone by the mid-1900s, the Krampus came back with the village groups. In Toblach/Dobbiaco, where the parade began in 1996 with about sixty Krampus, 800–900 from 50 groups were expected in 2026. The masks are still carved by hand.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="frase schermo" data-moment="word-highlight" aria-label="Why Trova Krampus">
+      <div class="wrap">
+        <p class="mo-wh__text">The dates are scattered across town websites, tourist boards and group pages. We put them all <strong>on a single map</strong>, checked one by one.</p>
+      </div>
+    </section>
+
+    <section id="curiosita" class="banda-scura" aria-labelledby="curiosita-t">
+      <div class="contenitore sapevi">
+        <div>
+          <p class="occhiello">Curious facts</p>
+          <h2 id="curiosita-t">Did you know?</h2>
+          <ol>
+            <li><b>A hand-made mask</b> takes about 30 hours of work, costs from €500 upwards and can weigh up to 13 kg.</li>
+            <li><b>Krampus and Perchten are not the same:</b> the Perchten walk later, until Epiphany, to chase winter away. <a class="link" href="krampus-or-perchten.html">The differences, with photos →</a></li>
+            <li><b>“Krampus zoos”:</b> in daytime children can stroke them and look under the mask.</li>
+            <li><b>It is said that in the 1930s</b> Austria's Dollfuss government banned the Krampus: sources disagree, and no official ban is documented. <a class="link" href="true-or-legend.html">True or legend? →</a></li>
+            <li><b>With small children</b> stay behind the barriers: the Krampus tap the front row with their rods. <a class="link" href="family-guide.html">The family guide →</a></li>
+          </ol>
+        </div>
+        <figure class="cornice"><img src="../img/perchten-maschere.jpg" width="1400" height="933" loading="lazy" alt="A wall of Krampus and Perchten masks carved in wood, with real horns"></figure>
+      </div>
+    </section>
+
+    <section id="consigli" aria-labelledby="consigli-t">
+      <div class="contenitore">
+        <div class="testa">
+          <div>
+            <p class="occhiello">Before you go</p>
+            <h2 id="consigli-t">Six tips for your first parade</h2>
+          </div>
+          <p>A little fear is part of the fun; too much spoils the evening. <a class="link" href="family-guide.html">The full family guide →</a></p>
+        </div>
+        <ol class="consigli">
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Arrive half an hour early.</b> You'll find parking and a good spot: the big parades close the streets of the centre.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2"/><path d="M14 21v-1a3 3 0 0 1 6 0v1"/></svg></span><b>With little ones, not in the front row.</b> The Krampus tap people near the barriers with their rods, usually on the legs.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/></svg></span><b>Never grab the horns.</b> The person behind the mask can barely see, and a tug can hurt their neck.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg></span><b>Dress in layers and wear sturdy shoes.</b> You'll stand for a long time, in the evening, in the mountains, in December.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="5.5" r="1.8"/><circle cx="15" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M8 18c0-3.3 2-6 4.5-6s4.5 2.7 4.5 6c0 1.8-2 2.5-4.5 2.5S8 19.8 8 18z"/></svg></span><b>Leave the dog at home.</b> Cowbells, torches and crowds frighten it.</li>
+          <li><span class="consiglio-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 14h3"/></svg></span><b>The children's ID</b> if you cross into Austria or Slovenia, and a ticket if the parade asks for one.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-t">
+      <div class="contenitore faq">
+        <div>
+          <p class="occhiello">Questions</p>
+          <h2 id="faq-t">Frequently asked questions</h2>
+        </div>
+        <div class="faq__lista">
+          <details><summary>Do you have to pay to see a parade?</summary><p>Almost never. A few big parades sell tickets, for example Toblach/Dobbiaco and Podkoren: the price is in the parade's card.</p></details>
+          <details><summary>When should we arrive?</summary><p>At least half an hour early, to find parking and a good spot. The big parades close the streets of the town centre.</p></details>
+          <details><summary>What if it rains or snows?</summary><p>The parade usually goes ahead. In very bad weather check the organiser's page, linked in the parade's card.</p></details>
+          <details><summary>Do the Krampus hurt?</summary><p>People in the front row may get a few taps of the rod on their legs. Behind the barriers, without teasing them or touching their horns, the risk is minimal.</p></details>
+          <details><summary>What if my child gets scared?</summary><p>Pick them up, step back a little and talk to them calmly. No teasing and no rush: you can try again next year.</p></details>
+          <details><summary>What do “Confirmed”, “Estimated date” and “Date from source” mean?</summary><p><b>Confirmed</b>: we have re-checked date and time at the source. <b>Estimated date</b>: the date is last year's or the source is weak. <b>Date from source</b>: the date published by the organiser or tourist board, read at the source when we added it but not yet re-checked close to the parade.</p></details>
+          <details><summary>How do you work out the distance in km?</summary><p>As the crow flies, from the town you search for (or your location) to the centre of the parade's town, rounded. By car the road is longer, especially in the mountains.</p></details>
+          <details><summary>Which parades are “good for children”?</summary><p>Those the sources describe as made for little ones, and those with St Nicholas, which are usually calmer. “Big and intense” are evening parades with hundreds of figures or with fire: better from age 9 up.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="dove" aria-labelledby="dove-t">
+      <div class="contenitore dove">
+        <div>
+          <p class="occhiello">Where</p>
+          <h2 id="dove-t">Parades region by region</h2>
+          <p class="testo-dove">We start where the Krampus walk the most, from Veneto to South Tyrol, with Austria and Slovenia an hour's drive away.</p>
+          <ul class="regioni-lista" id="regioni">
+            <li><a href="krampus-veneto.html">Veneto <small data-regione="veneto"></small></a></li>
+            <li><a href="krampus-friuli-venezia-giulia.html">Friuli Venezia Giulia <small data-regione="friuli-venezia-giulia"></small></a></li>
+            <li><a href="krampus-trentino.html">Trentino <small data-regione="trentino"></small></a></li>
+            <li><a href="krampus-south-tyrol.html">South Tyrol <small data-regione="alto-adige"></small></a></li>
+            <li><a href="krampus-carinthia.html">Carinthia</a></li>
+            <li><a href="krampus-salzburg.html">Salzburg region</a></li>
+            <li><a href="krampus-tyrol.html">Tyrol</a></li>
+            <li><a href="krampus-slovenia.html">Slovenia <small data-regione="slovenia"></small></a></li>
+          </ul>
+        </div>
+        <figure class="cornice"><img src="../img/oltre-confine.jpg" width="1200" height="797" loading="lazy" alt="Krampus with large curved horns during a night parade"></figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Social: invitation to tag videos -->
+  <section class="social-fascia" id="social" aria-labelledby="social-t">
+    <div class="contenitore social-fascia__griglia">
+      <div>
+        <p class="occhiello">#TrovaKrampus</p>
+        <h2 id="social-t">Feel the atmosphere on social media</h2>
+        <p>Filmed a parade? Post the video with <b>#TrovaKrampus</b> and tag us: that way we see it, and so do people looking for your parade.</p>
+        <p class="social-fascia__stato" data-social-attesa>The @trovakrampus profiles on Instagram and TikTok are coming soon.</p>
+        <div class="azioni">
+          <a class="bottone" data-social="instagram" href="#social">Follow on Instagram</a>
+          <a class="bottone secondario" data-social="tiktok" href="#social">Follow on TikTok</a>
+        </div>
+      </div>
+      <div class="reel-fila" aria-hidden="true">
+        <figure class="reel"><img src="../img/famiglia-nicolo.jpg" alt="" loading="lazy" width="1400" height="1175"><span class="reel__tag">#TrovaKrampus</span></figure>
+        <figure class="reel"><img src="../img/perchten-belli.jpg" alt="" loading="lazy" width="1400" height="1265"><span class="reel__tag">#TrovaKrampus</span></figure>
+        <figure class="reel"><img src="../img/famiglia-bambini.jpg" alt="" loading="lazy" width="1400" height="1400"><span class="reel__tag">#TrovaKrampus</span></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede__griglia">
+      <form class="avvisami" id="avvisami" novalidate>
+        <h2>Tell me when new dates come out near me</h2>
+        <p>Write your town or region: we'll email you when we publish the new season's dates near you.</p>
+        <div class="avvisami__riga">
+          <label class="nascosto" for="zona">Your town or region</label>
+          <input id="zona" name="zona" required placeholder="e.g. Cortina, Carinthia…" autocomplete="address-level2">
+          <button class="bottone" type="submit">Notify me</button>
+        </div>
+        <p class="nota">Your email program opens with the message already written: you write to us from your own address and we use it only for this notice. <a href="privacy.html">Privacy</a></p>
+      </form>
+      <div class="segnala-box" id="report">
+        <h2>Organising a parade?</h2>
+        <p>Krampus groups, towns, tourist boards: send us the date and we'll add it to the calendar for free. We check every report before publishing it.</p>
+        <button class="bottone secondario" type="button" id="apri-segnala">Add a parade <span class="freccia" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <p><b>Trova Krampus</b> — the calendar of Krampus and Perchten parades. Dates can change: always check them on the organiser's website.</p>
+    <p>Privacy: this site uses no cookies and collects no personal data. Reports and notices arrive only by email. Towns are searched in a list inside the site; only if a town is not there is its name sent to Nominatim (OpenStreetMap) to find it.</p>
+    <p class="crediti">Photos from Wikimedia Commons: Davide Bon (<a href="https://commons.wikimedia.org/wiki/File:Le_Porte_Dell_Inferno_Krampus_(179450417).jpeg" rel="noopener">CC BY 3.0</a>); Johann Jaritz (<a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_Hoellenteufel_29112013_907.jpg" rel="noopener">CC BY-SA 3.0 AT</a>, <a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_30112012_133.jpg" rel="noopener">CC BY-SA 3.0 AT</a>); Tourismusregion Katschberg-Rennweg (<a href="https://commons.wikimedia.org/wiki/File:Adventmarkt_Krampus_und_Nikolo_(6481043547).jpg" rel="noopener">CC BY-SA 2.0</a>); Jernej Furman (<a href="https://commons.wikimedia.org/wiki/File:Krampus_parade,_People_in_scary_fur_costumes_and_masks_with_hornes_walk_on_the_street_(52700524735).jpg" rel="noopener">CC BY 2.0</a>); Naturpuur (<a href="https://commons.wikimedia.org/wiki/File:Krampus,_Treffen_am_Ossiacher_See,_K%C3%A4rnten,_Austria.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Nikolausfeier_am_Marktplatz_in_Treffen_am_Ossiacher_See,_K%C3%A4rnten.jpg" rel="noopener">CC BY-SA 4.0</a>); böhringer friedrich (<a href="https://commons.wikimedia.org/wiki/File:Nikolaus02.JPG" rel="noopener">CC BY-SA 2.5</a>); Holger Uwe Schmitt (<a href="https://commons.wikimedia.org/wiki/File:Sch%C3%B6nperchten_beim_Pongauer_Perchtenlauf_2017._02.jpg" rel="noopener">CC BY-SA 4.0</a>); Isiwal (<a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchten-9464.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchtenmasken-9458.jpg" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Nikolaus_krampus.jpg" rel="noopener">period illustration</a> and <a href="https://commons.wikimedia.org/wiki/File:Rudolf_Hausleithner_Nikolaus_und_Krampus.jpg" rel="noopener">painting by Rudolf Hausleithner</a>, public domain. Place list: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Map: © OpenStreetMap.</p>
+    <p><a href="about.html">About us</a> · <a href="privacy.html">Privacy</a> · <a href="map.html">Full-screen map</a> · © <span id="anno">2026</span> Trova Krampus</p>
+  </div>
+</footer>
+
+<dialog class="finestra" id="finestra-segnala" aria-labelledby="segnala-t">
+  <button type="button" class="finestra__chiudi" data-chiudi aria-label="Close">×</button>
+  <p class="occhiello">For organisers</p>
+  <h2 id="segnala-t">Organising a parade? Add it for free</h2>
+  <p>Krampus groups, towns, tourist boards: send us the date and we'll add it to the calendar. We check every report before publishing it.</p>
+  <form class="modulo" id="modulo" novalidate>
+    <div class="campo"><label for="paese">Town</label><input id="paese" name="paese" required autocomplete="off" placeholder="e.g. Toblach"></div>
+    <div class="campo"><label for="provincia">Province or region</label><input id="provincia" name="provincia" maxlength="20" autocomplete="off" placeholder="e.g. BZ, Tyrol"></div>
+    <div class="campo"><label for="data">Parade date</label><input id="data" name="data" type="date"></div>
+    <div class="campo"><label for="ora">Start time</label><input id="ora" name="ora" type="time"></div>
+    <div class="campo largo"><label for="organizzatore">Organiser <span>(group, town, tourist board)</span></label><input id="organizzatore" name="organizzatore" autocomplete="organization"></div>
+    <div class="campo largo"><label for="link">Official link <span>(website or social page)</span></label><input id="link" name="link" type="url" placeholder="https://"></div>
+    <div class="campo largo"><label for="note">Programme and notes <span>(optional)</span></label><textarea id="note" name="note"></textarea></div>
+    <div class="campo largo"><button class="bottone" type="submit">Prepare the report email <span class="freccia" aria-hidden="true">→</span></button></div>
+    <p class="nota">The button opens your email program with the details already filled in: we store nothing on this page. Or write to <a href="mailto:info@trovakrampus.it">info@trovakrampus.it</a>.</p>
+  </form>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script src="../js/suggerimenti.js"></script>
+<script src="../js/mappa.js"></script>
+<script src="../js/home.js"></script>
+<script type="module" src="../js/moments/moments.js"></script>
+</body>
+</html>
