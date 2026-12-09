@@ -67,8 +67,8 @@
 
   // Profili social: un solo posto da cambiare. Un profilo a null non esiste ancora: il suo pulsante porta
   // alla fascia #social, che dice che è in apertura (niente link a profili che non esistono).
-  // Instagram attivo dal 09/12/2026; TikTok: mettere 'https://www.tiktok.com/@trovakrampus' quando c'è.
-  var SOCIAL = { instagram: 'https://www.instagram.com/trovakrampus/', tiktok: null };
+  // Instagram e TikTok attivi dal 09/12/2026.
+  var SOCIAL = { instagram: 'https://www.instagram.com/trovakrampus/', tiktok: 'https://www.tiktok.com/@trovakrampus' };
   document.querySelectorAll('[data-social]').forEach(function (a) {
     if (SOCIAL[a.dataset.social]) { a.href = SOCIAL[a.dataset.social]; a.target = '_blank'; a.rel = 'noopener'; }
   });
