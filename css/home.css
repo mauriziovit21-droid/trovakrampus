@@ -175,6 +175,9 @@ textarea { min-height: 110px; resize: vertical; }
 .nota { grid-column: 1 / -1; margin: 0; color: var(--cenere); font-size: 14px; }
 @media (max-width: 640px) { .modulo { grid-template-columns: 1fr; } .modulo .bottone { width: 100%; } }
 .modulo[hidden] { display: none; }
+.stato-invio { grid-column: 1 / -1; margin: 0; padding: 12px 14px; border: 1px solid var(--brace); border-radius: 12px; font-size: 15px; }
+.stato-invio[hidden] { display: none; }
+.stato-invio a { color: var(--brace); }
 input[type=file] { padding: 9px 10px; cursor: pointer; }
 input[type=file]::file-selector-button { margin-right: 12px; padding: 6px 12px; border: 1px solid var(--bordo); border-radius: 8px; background: var(--notte); color: var(--neve); font: inherit; font-size: 14px; cursor: pointer; transition: border-color .2s ease-out; }
 input[type=file]:hover::file-selector-button { border-color: var(--brace); }
