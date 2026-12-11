@@ -104,24 +104,24 @@
   }
 
   // Segnalazione: la riceve il nostro programma Google (strumenti/segnalazioni_google/Codice.gs), che la manda a
-  // info@trovakrampus.it con la locandina allegata. Risponde in 2-5 secondi. Il corpo è testo semplice (JSON): così
+  // info@trovakrampus.it con la locandina allegata. Risponde in 2-5 secondi (43 con una foto da 7,5 MB). Il corpo è testo semplice (JSON): così
   // il browser non fa la richiesta preliminare, che Apps Script non gestisce.
   // «Grazie» compare solo se l'invio è riuscito; se fallisce si offre l'email già compilata.
   var INVIO = 'https://script.google.com/macros/s/AKfycbzXCsM68SZWulVNJrXPOdjnD9a9ZW_TAIqQC6IWqwCjopb3MzLcmajBe_ZqcyYnZ18p/exec';
   var modulo = document.getElementById('modulo'), inviando = false;
   var T = EN ? {
     grande: 'The poster is larger than 10 MB: please choose a smaller file.', tipo: 'The poster must be an image or a PDF.', prima: 'Krampus parade report — ',
-    bottone: 'Sending…', attesa: 'We are sending your report. It usually takes a few seconds: please keep this page open.',
+    bottone: 'Sending…', attesa: 'We are sending your report. It takes a few seconds, up to a minute with a large photo: please keep this page open.',
     errore: 'The report could not be sent. Your details are still here: try again, or ', email: 'send them by email', allega: ' (remember to attach the poster).',
     campi: ['Town', 'Date', 'Time', 'Organiser', 'Link', 'Programme and notes']
   } : DE ? {
     grande: 'Das Plakat ist größer als 10 MB: bitte eine kleinere Datei wählen.', tipo: 'Das Plakat muss ein Bild oder ein PDF sein.', prima: 'Krampuslauf melden — ',
-    bottone: 'Wird gesendet…', attesa: 'Deine Meldung wird gesendet. Das dauert meist nur ein paar Sekunden: bitte lass diese Seite offen.',
+    bottone: 'Wird gesendet…', attesa: 'Deine Meldung wird gesendet. Das dauert ein paar Sekunden, mit einem großen Foto bis zu einer Minute: bitte lass diese Seite offen.',
     errore: 'Die Meldung konnte nicht gesendet werden. Deine Angaben sind noch da: versuch es noch einmal oder ', email: 'schick sie per E-Mail', allega: ' (denk daran, das Plakat anzuhängen).',
     campi: ['Ort', 'Datum', 'Uhrzeit', 'Veranstalter', 'Link', 'Programm und Hinweise']
   } : {
     grande: 'La locandina supera i 10 MB: scegli un file più piccolo.', tipo: 'La locandina deve essere una foto o un PDF.', prima: 'Segnalazione sfilata Krampus — ',
-    bottone: 'Invio in corso…', attesa: 'Stiamo inviando la segnalazione. Di solito bastano pochi secondi: lascia aperta questa pagina.',
+    bottone: 'Invio in corso…', attesa: 'Stiamo inviando la segnalazione. Bastano pochi secondi, fino a un minuto con una foto pesante: lascia aperta questa pagina.',
     errore: "L'invio non è riuscito. I tuoi dati sono ancora qui: riprova, oppure ", email: 'mandali per email', allega: ' (ricordati di allegare la locandina).',
     campi: ['Paese', 'Data', 'Orario', 'Organizzatore', 'Link', 'Programma e note']
   };
