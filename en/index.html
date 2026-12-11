@@ -354,7 +354,7 @@
     </div>
 
     <p><b>Trova Krampus</b> — the calendar of Krampus and Perchten parades. Dates can change: always check them on the organiser's website.</p>
-    <p>Privacy: this site uses no cookies; we count visits anonymously with GoatCounter. Reports reach us by email through FormSubmit; notices only by email. Towns are searched in a list inside the site; only if a town is not there is its name sent to Nominatim (OpenStreetMap) to find it.</p>
+    <p>Privacy: this site uses no cookies; we count visits anonymously with GoatCounter. Reports reach us by email through Google; notices only by email. Towns are searched in a list inside the site; only if a town is not there is its name sent to Nominatim (OpenStreetMap) to find it.</p>
     <p class="crediti">Photos from Wikimedia Commons: Davide Bon (<a href="https://commons.wikimedia.org/wiki/File:Le_Porte_Dell_Inferno_Krampus_(179450417).jpeg" rel="noopener">CC BY 3.0</a>); Johann Jaritz (<a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_Hoellenteufel_29112013_907.jpg" rel="noopener">CC BY-SA 3.0 AT</a>, <a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_30112012_133.jpg" rel="noopener">CC BY-SA 3.0 AT</a>); Tourismusregion Katschberg-Rennweg (<a href="https://commons.wikimedia.org/wiki/File:Adventmarkt_Krampus_und_Nikolo_(6481043547).jpg" rel="noopener">CC BY-SA 2.0</a>); Jernej Furman (<a href="https://commons.wikimedia.org/wiki/File:Krampus_parade,_People_in_scary_fur_costumes_and_masks_with_hornes_walk_on_the_street_(52700524735).jpg" rel="noopener">CC BY 2.0</a>); Naturpuur (<a href="https://commons.wikimedia.org/wiki/File:Krampus,_Treffen_am_Ossiacher_See,_K%C3%A4rnten,_Austria.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Nikolausfeier_am_Marktplatz_in_Treffen_am_Ossiacher_See,_K%C3%A4rnten.jpg" rel="noopener">CC BY-SA 4.0</a>); böhringer friedrich (<a href="https://commons.wikimedia.org/wiki/File:Nikolaus02.JPG" rel="noopener">CC BY-SA 2.5</a>); Holger Uwe Schmitt (<a href="https://commons.wikimedia.org/wiki/File:Sch%C3%B6nperchten_beim_Pongauer_Perchtenlauf_2017._02.jpg" rel="noopener">CC BY-SA 4.0</a>); Isiwal (<a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchten-9464.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchtenmasken-9458.jpg" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Nikolaus_krampus.jpg" rel="noopener">period illustration</a> and <a href="https://commons.wikimedia.org/wiki/File:Rudolf_Hausleithner_Nikolaus_und_Krampus.jpg" rel="noopener">painting by Rudolf Hausleithner</a>, public domain. Place list: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Map: © OpenStreetMap.</p>
     <p><a href="about.html">About us</a> · <a href="privacy.html">Privacy</a> · <a href="map.html">Full-screen map</a> · <a href="https://www.instagram.com/trovakrampus/" rel="noopener" target="_blank">Instagram</a> · <a href="https://www.tiktok.com/@trovakrampus" rel="noopener" target="_blank">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61597458298959" rel="noopener" target="_blank">Facebook</a> · © <span id="anno">2026</span> Trova Krampus</p>
   </div>
@@ -365,11 +365,7 @@
   <p class="occhiello">For organisers</p>
   <h2 id="segnala-t">Organising a parade? Add it for free</h2>
   <p>Krampus groups, towns, tourist boards: send us the date and we'll add it to the calendar. We check every report before publishing it.</p>
-  <form class="modulo" id="modulo" action="https://formsubmit.co/info@trovakrampus.it" method="POST" enctype="multipart/form-data" novalidate>
-    <input type="hidden" name="_subject" value="Segnalazione sfilata Krampus">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://trovakrampus.it/?inviata=1">
+  <form class="modulo" id="modulo" action="https://script.google.com/macros/s/AKfycbzXCsM68SZWulVNJrXPOdjnD9a9ZW_TAIqQC6IWqwCjopb3MzLcmajBe_ZqcyYnZ18p/exec" method="POST" enctype="multipart/form-data" novalidate>
     <input type="text" name="_honey" class="nascosto" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="campo"><label for="paese">Town</label><input id="paese" name="paese" required autocomplete="off" placeholder="e.g. Toblach"></div>
     <div class="campo"><label for="provincia">Province or region</label><input id="provincia" name="provincia" maxlength="20" autocomplete="off" placeholder="e.g. BZ, Tyrol"></div>
@@ -381,7 +377,7 @@
     <div class="campo"><label for="locandina">Poster <span>(photo or PDF, max 10 MB)</span></label><input id="locandina" name="attachment" type="file" accept="image/*,application/pdf"></div>
     <div class="campo largo"><label for="note">Programme and notes <span>(optional)</span></label><textarea id="note" name="note"></textarea></div>
     <div class="campo largo"><button class="bottone" type="submit">Send the report <span class="freccia" aria-hidden="true">→</span></button></div>
-    <p class="nota">Your report reaches us by email (through the FormSubmit service) and we use it only to update the calendar: <a href="privacy.html">privacy</a>. Or write to <a href="mailto:info@trovakrampus.it">info@trovakrampus.it</a>.</p>
+    <p class="nota">Your report reaches us by email (through a Google service) and we use it only to update the calendar: <a href="privacy.html">privacy</a>. Or write to <a href="mailto:info@trovakrampus.it">info@trovakrampus.it</a>.</p>
   </form>
   <p class="grazie" id="grazie" hidden>Thank you! We have received your report: we will check it and add it to the calendar.</p>
 </dialog>
@@ -390,7 +386,7 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
 <script src="../js/suggerimenti.js"></script>
 <script src="../js/mappa.js"></script>
-<script src="../js/home.js"></script>
+<script src="../js/home.js?v=20261211"></script>
 <script type="module" src="../js/moments/moments.js"></script>
 </body>
 </html>

@@ -103,26 +103,42 @@
     if (/^#(segnala|report|melden)$/.test(location.hash)) setTimeout(apriSegnala, 400);
   }
 
-  // Segnalazione: invio con FormSubmit (dal 11/12/2026), anche con la locandina allegata; arriva a info@trovakrampus.it.
-  // FormSubmit risponde dopo 60-90 secondi: si invia in sottofondo (/ajax/) e la persona resta sulla pagina.
+  // Segnalazione: la riceve il nostro programma Google (strumenti/segnalazioni_google/Codice.gs), che la manda a
+  // info@trovakrampus.it con la locandina allegata. Risponde in 2-5 secondi. Il corpo è testo semplice (JSON): così
+  // il browser non fa la richiesta preliminare, che Apps Script non gestisce.
   // «Grazie» compare solo se l'invio è riuscito; se fallisce si offre l'email già compilata.
+  var INVIO = 'https://script.google.com/macros/s/AKfycbzXCsM68SZWulVNJrXPOdjnD9a9ZW_TAIqQC6IWqwCjopb3MzLcmajBe_ZqcyYnZ18p/exec';
   var modulo = document.getElementById('modulo'), inviando = false;
   var T = EN ? {
-    grande: 'The poster is larger than 10 MB: please choose a smaller file.', prima: 'Krampus parade report — ',
-    bottone: 'Sending…', attesa: 'We are sending your report. It can take up to two minutes: please keep this page open.',
+    grande: 'The poster is larger than 10 MB: please choose a smaller file.', tipo: 'The poster must be an image or a PDF.', prima: 'Krampus parade report — ',
+    bottone: 'Sending…', attesa: 'We are sending your report. It usually takes a few seconds: please keep this page open.',
     errore: 'The report could not be sent. Your details are still here: try again, or ', email: 'send them by email', allega: ' (remember to attach the poster).',
     campi: ['Town', 'Date', 'Time', 'Organiser', 'Link', 'Programme and notes']
   } : DE ? {
-    grande: 'Das Plakat ist größer als 10 MB: bitte eine kleinere Datei wählen.', prima: 'Krampuslauf melden — ',
-    bottone: 'Wird gesendet…', attesa: 'Deine Meldung wird gesendet. Das kann bis zu zwei Minuten dauern: bitte lass diese Seite offen.',
+    grande: 'Das Plakat ist größer als 10 MB: bitte eine kleinere Datei wählen.', tipo: 'Das Plakat muss ein Bild oder ein PDF sein.', prima: 'Krampuslauf melden — ',
+    bottone: 'Wird gesendet…', attesa: 'Deine Meldung wird gesendet. Das dauert meist nur ein paar Sekunden: bitte lass diese Seite offen.',
     errore: 'Die Meldung konnte nicht gesendet werden. Deine Angaben sind noch da: versuch es noch einmal oder ', email: 'schick sie per E-Mail', allega: ' (denk daran, das Plakat anzuhängen).',
     campi: ['Ort', 'Datum', 'Uhrzeit', 'Veranstalter', 'Link', 'Programm und Hinweise']
   } : {
-    grande: 'La locandina supera i 10 MB: scegli un file più piccolo.', prima: 'Segnalazione sfilata Krampus — ',
-    bottone: 'Invio in corso…', attesa: 'Stiamo inviando la segnalazione. Può volerci fino a due minuti: lascia aperta questa pagina.',
+    grande: 'La locandina supera i 10 MB: scegli un file più piccolo.', tipo: 'La locandina deve essere una foto o un PDF.', prima: 'Segnalazione sfilata Krampus — ',
+    bottone: 'Invio in corso…', attesa: 'Stiamo inviando la segnalazione. Di solito bastano pochi secondi: lascia aperta questa pagina.',
     errore: "L'invio non è riuscito. I tuoi dati sono ancora qui: riprova, oppure ", email: 'mandali per email', allega: ' (ricordati di allegare la locandina).',
     campi: ['Paese', 'Data', 'Orario', 'Organizzatore', 'Link', 'Programma e note']
   };
+  // Alcuni sistemi non dicono il tipo del file (per esempio le foto HEIC su Windows): lo si ricava dal nome.
+  function tipoFile(file) {
+    if (file.type) return file.type;
+    var est = (file.name.split('.').pop() || '').toLowerCase();
+    return { pdf: 'application/pdf', heic: 'image/heic', heif: 'image/heif', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }[est] || '';
+  }
+  function inBase64(file) {
+    return new Promise(function (ok, no) {
+      var r = new FileReader();
+      r.onload = function () { ok(String(r.result).split(',')[1] || ''); };
+      r.onerror = function () { no(r.error); };
+      r.readAsDataURL(file);
+    });
+  }
   window.addEventListener('beforeunload', function (e) { if (inviando) { e.preventDefault(); e.returnValue = ''; } });
   if (modulo) {
     var stato = document.createElement('p');
@@ -134,19 +150,21 @@
       var f = modulo, file = f.attachment.files[0];
       if (!f.paese.value.trim()) { f.paese.focus(); return; }
       if (file && file.size > 10 * 1024 * 1024) { stato.textContent = T.grande; stato.hidden = false; return; }
+      if (file && !/^(image\/|application\/pdf$)/.test(tipoFile(file))) { stato.textContent = T.tipo; stato.hidden = false; return; }
       var luogo = f.paese.value.trim() + (f.provincia.value ? ' (' + f.provincia.value.trim().toUpperCase() + ')' : '');
-      f._subject.value = T.prima + luogo;
-      var dati = new FormData(f);
-      dati.delete('_next');
-      if (!file) dati.delete('attachment');
+      var dati = { lingua: EN ? 'en' : DE ? 'de' : 'it' };
+      ['paese', 'provincia', 'data', 'ora', 'organizzatore', 'link', 'email', 'note', '_honey'].forEach(function (c) { dati[c] = f[c].value; });
       var b = f.querySelector('button[type=submit]'), scritta = b.innerHTML;
       inviando = true; b.disabled = true; b.textContent = T.bottone;
       stato.textContent = T.attesa; stato.hidden = false;
       var stop = new AbortController(), tempo = setTimeout(function () { stop.abort(); }, 180000);
-      fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', body: dati, headers: { Accept: 'application/json' }, signal: stop.signal })
+      (file ? inBase64(file) : Promise.resolve('')).then(function (b64) {
+        if (file) dati.file = { nome: file.name, tipo: tipoFile(file), base64: b64 };
+        return fetch(INVIO, { method: 'POST', body: JSON.stringify(dati), signal: stop.signal });
+      })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (j) {
-          if (String(j.success) !== 'true') throw new Error(j.message);
+          if (j.ok !== true) throw new Error(j.errore);
           stato.hidden = true; f.hidden = true; document.getElementById('grazie').hidden = false; f.reset();
         })
         .catch(function () {
@@ -159,12 +177,6 @@
         })
         .finally(function () { clearTimeout(tempo); inviando = false; b.disabled = false; b.innerHTML = scritta; });
     });
-  }
-  if (fin && /[?&]inviata=1/.test(location.search)) {
-    var gr = document.getElementById('grazie');
-    if (modulo && gr) { modulo.hidden = true; gr.hidden = false; }
-    setTimeout(apriSegnala, 300);
-    history.replaceState(null, '', location.pathname + location.hash);
   }
 })();
 
