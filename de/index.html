@@ -353,7 +353,7 @@
     </div>
 
     <p><b>Trova Krampus</b> — der Kalender der Krampus- und Perchtenläufe. Termine können sich ändern: Prüft sie immer auf der Seite des Veranstalters.</p>
-    <p>Datenschutz: Diese Seite verwendet keine Cookies und sammelt keine personenbezogenen Daten. Meldungen und Benachrichtigungen kommen nur per E-Mail. Orte werden in einer Liste auf der Seite gesucht; nur wenn ein Ort dort fehlt, wird sein Name an Nominatim (OpenStreetMap) geschickt.</p>
+    <p>Datenschutz: Diese Seite verwendet keine Cookies und sammelt keine personenbezogenen Daten. Meldungen kommen per E-Mail über FormSubmit; Benachrichtigungen nur per E-Mail. Orte werden in einer Liste auf der Seite gesucht; nur wenn ein Ort dort fehlt, wird sein Name an Nominatim (OpenStreetMap) geschickt.</p>
     <p class="crediti">Fotos von Wikimedia Commons: Davide Bon (<a href="https://commons.wikimedia.org/wiki/File:Le_Porte_Dell_Inferno_Krampus_(179450417).jpeg" rel="noopener">CC BY 3.0</a>); Johann Jaritz (<a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_Hoellenteufel_29112013_907.jpg" rel="noopener">CC BY-SA 3.0 AT</a>, <a href="https://commons.wikimedia.org/wiki/File:Poertschach_Krampuslauf_30112012_133.jpg" rel="noopener">CC BY-SA 3.0 AT</a>); Tourismusregion Katschberg-Rennweg (<a href="https://commons.wikimedia.org/wiki/File:Adventmarkt_Krampus_und_Nikolo_(6481043547).jpg" rel="noopener">CC BY-SA 2.0</a>); Jernej Furman (<a href="https://commons.wikimedia.org/wiki/File:Krampus_parade,_People_in_scary_fur_costumes_and_masks_with_hornes_walk_on_the_street_(52700524735).jpg" rel="noopener">CC BY 2.0</a>); Naturpuur (<a href="https://commons.wikimedia.org/wiki/File:Krampus,_Treffen_am_Ossiacher_See,_K%C3%A4rnten,_Austria.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Nikolausfeier_am_Marktplatz_in_Treffen_am_Ossiacher_See,_K%C3%A4rnten.jpg" rel="noopener">CC BY-SA 4.0</a>); böhringer friedrich (<a href="https://commons.wikimedia.org/wiki/File:Nikolaus02.JPG" rel="noopener">CC BY-SA 2.5</a>); Holger Uwe Schmitt (<a href="https://commons.wikimedia.org/wiki/File:Sch%C3%B6nperchten_beim_Pongauer_Perchtenlauf_2017._02.jpg" rel="noopener">CC BY-SA 4.0</a>); Isiwal (<a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchten-9464.jpg" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Neukirchen_bei_Altm%C3%BCnster_Viechtauer_Schiachperchtenmasken-9458.jpg" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Nikolaus_krampus.jpg" rel="noopener">historische Illustration</a> und <a href="https://commons.wikimedia.org/wiki/File:Rudolf_Hausleithner_Nikolaus_und_Krampus.jpg" rel="noopener">Gemälde von Rudolf Hausleithner</a>, gemeinfrei. Ortsliste: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Karte: © OpenStreetMap.</p>
     <p><a href="ueber-uns.html">Über uns</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="karte.html">Karte im Vollbild</a> · <a href="https://www.instagram.com/trovakrampus/" rel="noopener" target="_blank">Instagram</a> · <a href="https://www.tiktok.com/@trovakrampus" rel="noopener" target="_blank">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61597458298959" rel="noopener" target="_blank">Facebook</a> · © <span id="anno">2026</span> Trova Krampus</p>
   </div>
@@ -364,17 +364,25 @@
   <p class="occhiello">Für Veranstalter</p>
   <h2 id="segnala-t">Du organisierst einen Lauf? Kostenlos melden</h2>
   <p>Krampusgruppen, Gemeinden, Tourismusverbände: Schickt uns den Termin, wir tragen ihn in den Kalender ein. Jede Meldung prüfen wir vor der Veröffentlichung.</p>
-  <form class="modulo" id="modulo" novalidate>
+  <form class="modulo" id="modulo" action="https://formsubmit.co/info@trovakrampus.it" method="POST" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="_subject" value="Segnalazione sfilata Krampus">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://trovakrampus.it/?inviata=1">
+    <input type="text" name="_honey" class="nascosto" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="campo"><label for="paese">Ort</label><input id="paese" name="paese" required autocomplete="off" placeholder="z. B. Toblach"></div>
     <div class="campo"><label for="provincia">Bezirk oder Region</label><input id="provincia" name="provincia" maxlength="20" autocomplete="off" placeholder="z. B. BZ, Tirol"></div>
     <div class="campo"><label for="data">Datum des Laufs</label><input id="data" name="data" type="date"></div>
     <div class="campo"><label for="ora">Uhrzeit</label><input id="ora" name="ora" type="time"></div>
     <div class="campo largo"><label for="organizzatore">Veranstalter <span>(Gruppe, Gemeinde, Tourismusverband)</span></label><input id="organizzatore" name="organizzatore" autocomplete="organization"></div>
     <div class="campo largo"><label for="link">Offizieller Link <span>(Webseite oder Social-Media-Seite)</span></label><input id="link" name="link" type="url" placeholder="https://"></div>
+    <div class="campo"><label for="email">Deine E-Mail <span>(optional, für eine Antwort)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+    <div class="campo"><label for="locandina">Plakat <span>(Foto oder PDF, max. 10 MB)</span></label><input id="locandina" name="attachment" type="file" accept="image/*,application/pdf"></div>
     <div class="campo largo"><label for="note">Programm und Hinweise <span>(optional)</span></label><textarea id="note" name="note"></textarea></div>
-    <div class="campo largo"><button class="bottone" type="submit">Meldungs-E-Mail vorbereiten <span class="freccia" aria-hidden="true">→</span></button></div>
-    <p class="nota">Der Knopf öffnet dein E-Mail-Programm mit den ausgefüllten Angaben: Auf dieser Seite speichern wir nichts. Oder schreib an <a href="mailto:info@trovakrampus.it">info@trovakrampus.it</a>.</p>
+    <div class="campo largo"><button class="bottone" type="submit">Meldung senden <span class="freccia" aria-hidden="true">→</span></button></div>
+    <p class="nota">Deine Meldung erreicht uns per E-Mail (über den Dienst FormSubmit) und wir verwenden sie nur, um den Kalender zu aktualisieren: <a href="datenschutz.html">Datenschutz</a>. Oder schreib an <a href="mailto:info@trovakrampus.it">info@trovakrampus.it</a>.</p>
   </form>
+  <p class="grazie" id="grazie" hidden>Danke! Wir haben deine Meldung erhalten: Wir prüfen sie und tragen sie in den Kalender ein.</p>
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>

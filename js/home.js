@@ -103,27 +103,34 @@
     if (/^#(segnala|report|melden)$/.test(location.hash)) setTimeout(apriSegnala, 400);
   }
 
-  // Segnalazione: prepara un'email con i dati (nessun dato salvato sul sito)
+  // Segnalazione: invio diretto con FormSubmit (dal 11/12/2026), anche con la locandina allegata.
+  // L'email arriva a info@trovakrampus.it; dopo l'invio FormSubmit torna qui con ?inviata=1.
   var modulo = document.getElementById('modulo');
   if (modulo) modulo.addEventListener('submit', function (e) {
-    e.preventDefault();
     var f = e.target;
-    if (!f.paese.value.trim()) { f.paese.focus(); return; }
-    var L = EN
-      ? ['Town', 'Date', 'Time', 'Organiser', 'Link', 'Programme and notes', 'Krampus parade report — ']
-      : DE ? ['Ort', 'Datum', 'Uhrzeit', 'Veranstalter', 'Link', 'Programm und Hinweise', 'Krampuslauf melden — ']
-      : ['Paese', 'Data', 'Orario', 'Organizzatore', 'Link', 'Programma e note', 'Segnalazione sfilata Krampus — '];
-    var righe = [
-      L[0] + ': ' + f.paese.value + (f.provincia.value ? ' (' + f.provincia.value.toUpperCase() + ')' : ''),
-      L[1] + ': ' + (f.data.value || '—'),
-      L[2] + ': ' + (f.ora.value || '—'),
-      L[3] + ': ' + (f.organizzatore.value || '—'),
-      L[4] + ': ' + (f.link.value || '—'),
-      '', L[5] + ':', f.note.value || '—'
-    ];
-    location.href = 'mailto:info@trovakrampus.it?subject=' + encodeURIComponent(L[6] + f.paese.value) +
-      '&body=' + encodeURIComponent(righe.join('\n'));
+    if (!f.paese.value.trim()) { e.preventDefault(); f.paese.focus(); return; }
+    var file = f.attachment && f.attachment.files[0];
+    if (file && file.size > 10 * 1024 * 1024) {
+      e.preventDefault();
+      alert(EN ? 'The poster is larger than 10 MB: please choose a smaller file.' : DE ? 'Das Plakat ist größer als 10 MB: bitte eine kleinere Datei wählen.' : 'La locandina supera i 10 MB: scegli un file più piccolo.');
+      return;
+    }
+    var prima = EN ? 'Krampus parade report — ' : DE ? 'Krampuslauf melden — ' : 'Segnalazione sfilata Krampus — ';
+    f._subject.value = prima + f.paese.value.trim() + (f.provincia.value ? ' (' + f.provincia.value.trim().toUpperCase() + ')' : '');
+    f._next.value = location.origin + location.pathname + '?inviata=1';
+    var b = f.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.textContent = EN ? 'Sending…' : DE ? 'Wird gesendet…' : 'Invio in corso…'; }
   });
+  // tornando indietro dalla pagina di FormSubmit il pulsante deve essere di nuovo attivo
+  window.addEventListener('pageshow', function () {
+    var b = modulo && modulo.querySelector('button[type=submit]');
+    if (b && b.disabled) { b.disabled = false; b.innerHTML = EN ? 'Send the report <span class="freccia" aria-hidden="true">→</span>' : DE ? 'Meldung senden <span class="freccia" aria-hidden="true">→</span>' : 'Invia la segnalazione <span class="freccia" aria-hidden="true">→</span>'; }
+  });
+  if (fin && /[?&]inviata=1/.test(location.search)) {
+    var gr = document.getElementById('grazie');
+    if (modulo && gr) { modulo.hidden = true; gr.hidden = false; }
+    setTimeout(apriSegnala, 300);
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
 })();
 
 // Video YouTube a richiesta: niente contatto con YouTube finché non si clicca (vedi privacy, «I video»).
